@@ -1,0 +1,84 @@
+{
+  "session_id": "024edb47-c5ce-474c-b505-488220add9bb",
+  "user_id": "48796406-c6ec-4348-b0c7-0834e750d8ff",
+  "created_at": "2026-10-30T19:45:34.145368+00:00",
+  "original_is_dress": false,
+  "core": {
+    "upper": "718f8583-2c16-470c-bd7c-96e50bed6d54",
+    "lower": "2b2c2b21-1f15-409e-959a-6805428307d5",
+    "onepiece": null
+  },
+  "steps": [
+    {
+      "image_id": "b37c01be-35c6-4ca7-b2d9-40f65ceec038",
+      "stage": "core",
+      "core": {
+        "upper": "718f8583-2c16-470c-bd7c-96e50bed6d54",
+        "lower": "2b2c2b21-1f15-409e-959a-6805428307d5",
+        "onepiece": null
+      },
+      "meta": {
+        "seconds": 23.14,
+        "width": 432,
+        "height": 640,
+        "refs": 3,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "core"
+      }
+    },
+    {
+      "image_id": "e2798840-39bb-43e8-9a5c-8140f5ec6a06",
+      "stage": "accessory",
+      "kind": "shoes",
+      "item_id": "55461b95-15d3-44a6-8df4-d2f840d0f19c",
+      "meta": {
+        "seconds": 20.71,
+        "width": 432,
+        "height": 640,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "shoes"
+      }
+    },
+    {
+      "image_id": "9a43feb4-cab8-486c-85b0-0ddc1e4099de",
+      "stage": "accessory",
+      "kind": "glasses",
+      "item_id": "2dda7329-7a98-4d84-9f01-6d7c362dc6b8",
+      "meta": {
+        "seconds": 20.3,
+        "width": 432,
+        "height": 640,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "glasses"
+      }
+    },
+    {
+      "image_id": "4b8f5f34-9426-434c-8b1e-b5fc48d058c2",
+      "stage": "accessory",
+      "kind": "watch",
+      "item_id": "dbf56470-c751-48c9-8088-88ec6954217b",
+      "meta": {
+        "seconds": 20.18,
+        "width": 432,
+        "height": 640,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "watch"
+      }
+    }
+  ],
+  "updated_at": "2026-10-30T19:47:36.131075+00:00"
+}

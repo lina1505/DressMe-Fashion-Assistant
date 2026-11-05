@@ -1,0 +1,67 @@
+{
+  "session_id": "7e8facb3-8451-4fbe-860b-de7c25d08746",
+  "user_id": "40b7a748-b72e-4e08-95b2-fcc7bff74680",
+  "created_at": "2026-10-30T19:12:32.526680+00:00",
+  "original_is_dress": false,
+  "core": {
+    "upper": "917a114f-827e-4d14-a01e-88fcfe295d30",
+    "lower": "329569a8-d7df-4568-a8a0-a9a32f4ca1c3",
+    "onepiece": null
+  },
+  "steps": [
+    {
+      "image_id": "37c22b8a-ff2c-4572-bb1f-905b774fa58f",
+      "stage": "core",
+      "core": {
+        "upper": "917a114f-827e-4d14-a01e-88fcfe295d30",
+        "lower": "329569a8-d7df-4568-a8a0-a9a32f4ca1c3",
+        "onepiece": null
+      },
+      "meta": {
+        "seconds": 22.99,
+        "width": 352,
+        "height": 592,
+        "refs": 3,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "core"
+      }
+    },
+    {
+      "image_id": "71d65baf-a309-4239-a2d8-79e815a962d0",
+      "stage": "accessory",
+      "kind": "shoes",
+      "item_id": "624b9837-a421-43f1-abf9-5359bcc514c1",
+      "meta": {
+        "seconds": 20.7,
+        "width": 352,
+        "height": 592,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "shoes"
+      }
+    },
+    {
+      "image_id": "37770a98-0eda-4489-bbd1-a550de79d2ad",
+      "stage": "accessory",
+      "kind": "ring",
+      "item_id": "ffa3f185-61af-4e27-bc8d-0c35a34d714c",
+      "meta": {
+        "seconds": 20.16,
+        "width": 352,
+        "height": 592,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "ring"
+      }
+    }
+  ],
+  "updated_at": "2026-10-30T19:14:04.354183+00:00"
+}

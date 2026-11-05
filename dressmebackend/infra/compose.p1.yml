@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: dressme
+      POSTGRES_USER: dressme
+      POSTGRES_PASSWORD: dressme_local_only
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - dressme_p1_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dressme -d dressme"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  dressme_p1_pgdata:

@@ -1,0 +1,50 @@
+{
+  "session_id": "bb305025-bef3-47d2-b8e3-fb0de2ff6a5c",
+  "user_id": "11111111-1111-4111-8111-111111111111",
+  "created_at": "2026-10-29T17:46:53.520656+00:00",
+  "original_is_dress": false,
+  "core": {
+    "upper": null,
+    "lower": null,
+    "onepiece": "ed2fdcab-c7ac-498c-80d0-239689f2b173"
+  },
+  "steps": [
+    {
+      "image_id": "b8fd9173-61ae-47a2-8b70-60d824c6bb03",
+      "stage": "core",
+      "core": {
+        "upper": null,
+        "lower": null,
+        "onepiece": "ed2fdcab-c7ac-498c-80d0-239689f2b173"
+      },
+      "meta": {
+        "seconds": 24.06,
+        "width": 400,
+        "height": 640,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "core"
+      }
+    },
+    {
+      "image_id": "afa7ba5a-16fa-4d86-9612-f7d7433be7ea",
+      "stage": "accessory",
+      "kind": "shoes",
+      "item_id": "9aaed77e-be12-447e-8e36-55e9c7ac558c",
+      "meta": {
+        "seconds": 23.22,
+        "width": 400,
+        "height": 640,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "shoes"
+      }
+    }
+  ],
+  "updated_at": "2026-10-29T17:49:01.998458+00:00"
+}

@@ -1,0 +1,129 @@
+/* Styles P5 (Generate outfit, produits, /shop) — préfixe p5- : aucun impact sur les styles existants. */
+.p5-modal{width:min(860px,100%);padding:30px 28px 26px;font-family:'DM Sans',sans-serif;color:#2c1d20}
+.p5-modal h2{margin:6px 0 16px}
+.p5-pink{color:#ee4b85;font-style:italic}
+.p5-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;margin-bottom:14px}
+.p5-form label{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b4c40}
+.p5-form select,.p5-form input[type=number],.p5-search{height:38px;border:1px solid #e7cdb9;border-radius:8px;background:#fffdf8;padding:0 10px;font-size:13px;color:#2c1d20}
+.p5-form input[type=number]{width:110px}
+.p5-form .p5-check{flex-direction:row;align-items:center;height:38px;text-transform:none;letter-spacing:0;font-size:12px}
+.p5-btn{height:38px;border:0;border-radius:8px;padding:0 16px;background:#ee4b85;color:#fff;font-weight:800;box-shadow:2px 3px 0 #a33b62;cursor:pointer}
+.p5-btn:disabled{opacity:.6;cursor:wait}
+.p5-btn-small{height:30px;padding:0 11px;font-size:12px;box-shadow:1px 2px 0 #a33b62}
+.p5-link{color:#c53d73;font-weight:800;font-size:12px;text-decoration:none}
+.p5-error{background:#fde8ec;border:1px solid #f3b4c4;color:#8c2643;border-radius:8px;padding:9px 12px;font-size:13px}
+.p5-warning{background:#fff4d6;border:1px solid #f1d98a;border-radius:8px;padding:7px 11px;font-size:12px;color:#6b5414}
+.p5-muted{font-size:12px;color:#8d7166}
+.p5-results{display:grid;gap:14px}
+.p5-outfit{background:#fffdf8;border:1px solid #f0dccb;border-radius:12px;padding:12px 14px;box-shadow:0 6px 16px #5c352d14}
+.p5-outfit header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.p5-rank{font-family:'Playfair Display',serif;font-size:22px;color:#ee4b85;font-weight:800}
+.p5-outfit header strong{font-family:'Playfair Display',serif;font-style:italic;flex:1}
+.p5-total{min-width:44px;text-align:center;padding:4px 8px;border-radius:20px;background:#f7d95b;font-weight:800;font-size:13px}
+.p5-pieces{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.p5-piece{flex:0 0 112px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;position:relative}
+.p5-piece-img{width:112px;height:126px;object-fit:contain;background:#f5e6d8;border:5px solid #fff;border-bottom-width:9px;box-shadow:0 4px 10px #55332325}
+.p5-piece-missing{display:grid;place-items:center;font-size:28px;color:#b08f80}
+.p5-piece small{font-weight:800;font-size:11px}
+.p5-piece-colour{font-size:10px;color:#8d7166}
+.p5-badge{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:12px;background:#efe3f5;color:#6a3f7c;font-size:9px;font-style:normal;font-weight:800}
+.p5-badge-warn{background:#ffe7c2;color:#8a5212}
+.p5-outfit footer{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:11px;color:#7b5f53}
+.p5-diagnosis{font-family:'Playfair Display',serif;font-style:italic;font-size:16px}
+.p5-gaps{display:grid;gap:10px;background:#fff6f0;border:1px dashed #eab1c3;border-radius:12px;padding:12px}
+.p5-gap-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.p5-sources{font-size:11px;color:#8d7166;font-style:italic}
+.p5-details{font-size:12px}.p5-details ul{padding-left:18px}.p5-details code{font-size:10px;background:#f4e7dc;padding:1px 4px;border-radius:4px}
+.p5-shimmer{background:linear-gradient(90deg,#f3e3d4,#fbefe4,#f3e3d4);background-size:200% 100%;animation:p5Shimmer 1.2s infinite}
+@keyframes p5Shimmer{to{background-position:-200% 0}}
+/* Produits */
+.p5-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.p5-products-compact{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.p5-product{display:flex;gap:10px;background:#fffdf8;border:1px solid #f0dccb;border-radius:10px;padding:9px}
+.p5-product-visual{position:relative;flex:0 0 64px;height:78px;display:grid;place-items:center;background:linear-gradient(145deg,#f8c2d0,#f6e6c7);border-radius:6px;font-size:28px}
+.p5-stamp{position:absolute;bottom:4px;font-size:8px;font-style:normal;font-weight:800;letter-spacing:.12em;background:#2c1d20;color:#fff;padding:1px 5px;border-radius:3px}
+.p5-product-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.p5-product-body strong{font-size:12px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.p5-product-body small{font-size:10px;color:#8d7166}
+.p5-product-meta{display:flex;gap:8px;align-items:center}
+.p5-price{font-weight:800;font-size:13px}.p5-price sup{color:#ee4b85}
+.p5-score{font-size:10px;background:#f4e7dc;border-radius:10px;padding:1px 6px}
+.p5-footnote{grid-column:1/-1;font-size:10px;color:#8d7166;margin:2px 0 0}
+/* Page /shop */
+.p5-shop{min-height:100dvh;background:linear-gradient(160deg,#f6dcc4,#fff6ec 45%,#f8d6df);padding:22px clamp(16px,4vw,60px) 50px;font-family:'DM Sans',sans-serif;color:#2c1d20}
+.p5-shop-nav{display:flex;justify-content:space-between;align-items:center}
+.p5-logo{text-decoration:none}
+.p5-shop-head{margin:26px 0 18px}
+.p5-shop-head h1{font-family:'Playfair Display',serif;font-size:clamp(40px,5vw,66px);margin:4px 0;letter-spacing:-2px}
+.p5-shop-form .p5-search{flex:1 1 280px;min-width:0}
+.p5-examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.p5-examples button{border:1px solid #ae834d;background:#f7d95b;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.p5-shop-results{display:grid;gap:10px}
+@media(max-width:600px){.p5-modal{padding:24px 14px}.p5-form input[type=number]{width:90px}.p5-piece{flex-basis:96px}.p5-piece-img{width:96px;height:110px}}
+/* Lisibilité : la fenêtre P5 n'est pas inclinée et son contenu est aligné à gauche */
+.dm-closet-modal.p5-modal{--tilt:0deg;text-align:left}
+.p5-modal h2,.p5-modal>.dm-closet-eyebrow{text-align:center;display:block}
+.p5-modal .p5-btn{font-size:14px}.p5-modal .p5-btn-small{font-size:12px}
+.p5-product,.p5-shop-results,.p5-shop-form{text-align:left}
+.p5-shop-head{text-align:center}.p5-shop-head h1{line-height:1.08;margin-bottom:10px}
+.p5-shop-head .p5-muted{display:flex;justify-content:center;align-items:center;gap:6px}
+.p5-price{white-space:nowrap}.p5-products-compact .p5-product-meta{flex-wrap:wrap}
+/* v2 : score lisible, pièce « nouveau », OutfitGain */
+.p5-total{display:inline-flex;align-items:baseline;gap:3px;cursor:help;white-space:nowrap}
+.p5-total small{font-size:9px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.06em}
+.p5-plus{align-self:center;font-family:'Playfair Display',serif;font-size:26px;color:#d9a7b8;padding:0 2px 34px}
+.p5-badge{margin-left:0;cursor:help}
+.p5-badge-new{background:#fde1ea;color:#b02f62}
+.p5-piece-new{position:relative;display:grid;place-items:center;font-size:40px;background:linear-gradient(145deg,#f8c2d0,#f6e6c7);border-color:#fff}
+.p5-piece-product .p5-piece-img{outline:2px dashed #ee4b85;outline-offset:2px}
+.p5-btn-ghost{align-self:flex-start;margin-top:4px;background:#fff;color:#c53d73;border:1px solid #ee4b85;box-shadow:1px 2px 0 #ee4b85}
+.p5-product-open{border-color:#ee4b85;box-shadow:0 0 0 2px #fde1ea}
+.p5-gain-row{grid-column:1/-1}
+.p5-gain{background:#fff;border:1px solid #f3c4d4;border-radius:12px;padding:12px 14px;display:grid;gap:9px;text-align:left;box-shadow:0 8px 20px #5c352d14}
+.p5-gain-head{display:flex;justify-content:space-between;align-items:center}
+.p5-gain-close{border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:#6b4c40}
+.p5-gain-title{font-family:'Playfair Display',serif;font-style:italic;font-size:15px}
+.p5-gain-summary p{margin:6px 0 0;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.p5-gain-meter{height:10px;border-radius:10px;background:#f4e7dc;overflow:hidden;cursor:help}
+.p5-gain-meter span{display:block;height:100%;background:linear-gradient(90deg,#f7d95b,#ee4b85);border-radius:10px}
+.p5-gain-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.p5-gain-ctx{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:12px;padding:5px 8px;border-radius:8px;background:#fffaf4}
+.p5-gain-ctx strong{min-width:150px}
+.p5-gain-ctx b{color:#b02f62}
+.p5-gain-blocked,.p5-gain-none{color:#9a7f74;background:#f8f1ec}
+.p5-gain-best{border-top:1px dashed #f0dccb;padding-top:8px;display:grid;gap:8px}
+.p5-gain-best-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:700;color:#6b4c40}
+/* Marges constantes dans la fenêtre, quelle que soit la hauteur du contenu */
+.dm-closet-modal.p5-modal{box-sizing:border-box;padding:30px clamp(16px,3vw,32px) 26px}
+.p5-modal .p5-results,.p5-modal .p5-form{margin-inline:0}
+.p5-btn-ghost,.p5-score{white-space:nowrap}
+.p5-product-meta{flex-wrap:wrap;row-gap:4px}
+/* Lot 9 : « Avec cette pièce » (pièce imposée) */
+.p5-required{display:flex;align-items:center;gap:14px;margin:-4px 0 14px;padding:10px 12px;background:#fff6f0;border:1px dashed #eab1c3;border-radius:12px}
+.p5-required .p5-muted{margin:0}
+.p5-link-btn{border:0;background:transparent;padding:0;cursor:pointer;text-decoration:underline}
+
+/* Fen�tre Generate outfit : plus large que les fen�tres du placard (480 px). */
+.dm-closet-modal.p5-modal{width:min(1100px,94vw);max-height:92vh}
+/* DressMe safe extension, scoped to the new feature modules only */
+.p5-modal .p5-outfit-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:13px;border-top:1px dashed #e8c9b9;padding-top:12px}
+.p5-modal .p5-gap-budget-label{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:12px 0;color:#79514c;font-size:12px;font-weight:700}
+.p5-modal .p5-gap-budget-label input{width:142px;padding:8px;border:1px solid #e7cdb9;border-radius:9px;background:#fffcf7;color:#2c1d20}
+.p5-modal .p5-product a:focus-visible,.p5-modal a:focus-visible{outline:2px solid #ee4b85;outline-offset:3px}
+.p5-modal .m3-gap-product[aria-disabled=true]{opacity:.7;cursor:default}
+
+/* Five actions fit beside the mirror without displacing existing cards or the closet */
+@media(min-width:761px){
+ .dm-closet .dm-closet-actions:has(.dm-closet-action:nth-child(5)){top:clamp(151px,19.5vh,185px);gap:clamp(7px,1.1vh,11px)}
+ .dm-closet .dm-closet-actions:has(.dm-closet-action:nth-child(5)) .dm-closet-action{height:clamp(66px,8.7vh,81px);grid-template-columns:52px 1fr;padding:5px}
+ .dm-closet .dm-closet-actions:has(.dm-closet-action:nth-child(5)) .dm-closet-action-icon{font-size:26px}
+ .dm-closet .dm-closet-actions:has(.dm-closet-action:nth-child(5)) .dm-closet-action-text strong{font-size:clamp(11px,.95vw,14px)}
+ .dm-closet .dm-closet-actions:has(.dm-closet-action:nth-child(5)) .dm-closet-action-text small{font-size:8px}
+}
+
+/* DressMe M4 Eya integration v1: begin */
+.p5-modal .p5-context-toggle { flex-basis: 100%; flex-direction: row; align-items: center; height: auto; font-size: 12px; letter-spacing: 0; text-transform: none; margin-bottom: 4px; }
+.p5-modal .p5-gap-summary { margin: 3px 0; line-height: 1.5; font-size: 13px; }
+.p5-modal .p5-outfit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.p5-modal .p5-outfit-actions .p5-muted { flex: 1 1 250px; line-height: 1.5; }
+/* DressMe M4 Eya integration v1: end */

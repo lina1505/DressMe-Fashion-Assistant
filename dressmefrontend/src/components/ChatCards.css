@@ -1,0 +1,48 @@
+/* Cards under Cher's messages. Reuses the .cher-outfit-card shell and the --cher-* variables from ChatWithCher.css. */
+.cc-card { background: #fffdfa; border: 1px solid #f3e9de; border-radius: 15px; padding: 13px; width: 100%; max-width: 560px; box-shadow: 0 4px 18px #6d4a310d; display: flex; flex-direction: column; gap: 9px; }
+.cc-card h4 { margin: 0; font: 700 15px 'Playfair Display', Georgia, serif; color: #3b261f; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cc-meta { margin: 0; font-size: 12px; color: #6b564b; }
+.cc-meta em { font-style: normal; color: #9b8276; }
+.cc-sub { margin: 0; font-size: 12px; font-weight: 700; color: #6b564b; }
+.cc-source { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: #bb3d60; }
+.cc-reason { margin: 0; font-size: 12px; line-height: 1.45; color: #493a31; }
+.cc-product { flex-direction: row; gap: 12px; }
+.cc-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.cc-img { width: 88px; height: 108px; flex-shrink: 0; object-fit: cover; border-radius: 9px; border: 1px solid #ead7c7; background: #f8f2ec; }
+.cc-img-empty { display: grid; place-items: center; color: #c9a99b; font-size: 22px; }
+.cc-verdict-head { display: flex; gap: 12px; }
+.cc-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: 800; }
+.cc-pill b { background: #fff9; padding: 0 7px; border-radius: 10px; }
+.cc-yes { background: #dff3df; color: #276b31; } .cc-maybe { background: #fff0c9; color: #8a5a00; } .cc-no { background: #fadbd8; color: #a3302b; }
+.cc-border-yes { border-color: #a9d8ae; } .cc-border-maybe { border-color: #f1d58c; } .cc-border-no { border-color: #efb0ab; }
+.cc-flags { display: flex; gap: 6px; flex-wrap: wrap; }
+.cc-flags span { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: #fff0f3; color: #bb3d60; }
+.cc-reasons { margin: 0; padding-left: 17px; font-size: 12px; line-height: 1.5; color: #493a31; }
+.cc-bars { display: grid; gap: 5px; }
+.cc-bar { display: grid; grid-template-columns: 54px 1fr 26px; align-items: center; gap: 8px; font-size: 11px; color: #6b564b; }
+.cc-bar > div { height: 6px; background: #f1e6dc; border-radius: 4px; overflow: hidden; } .cc-bar i { display: block; height: 100%; background: var(--cher-pink, #ec408d); }
+.cc-bar b { text-align: right; }
+.cc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cc-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; color: #dc367b; text-decoration: none; padding: 6px 10px; border-radius: 9px; border: 1px solid #f0d8d1; background: #fff9f4; width: fit-content; }
+.cc-link:hover { background: #ffecf2; } .cc-ghost { color: #6b564b; border-color: #ead7c7; }
+.cc-mini { display: grid; gap: 9px; } .cc-mini .cc-card { box-shadow: none; max-width: none; }
+.cc-pieces { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 12px; }
+.cc-piece { width: 84px; display: flex; flex-direction: column; gap: 4px; }
+.cc-piece small { font-size: 10px; font-weight: 700; color: #765e52; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-piece .cc-price { color: #bb3d60; }
+.cc-thumb { width: 84px; height: 100px; } .cc-thumb-new { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid #ead7c7; }
+.cc-thumb-new .cc-img { width: 100%; height: 100%; border: 0; border-radius: 0; }
+.cc-thumb-new em { position: absolute; bottom: 0; left: 0; right: 0; background: var(--cher-pink, #ec408d); color: #fff; font-size: 8px; font-weight: 900; text-align: center; padding: 2px; font-style: normal; letter-spacing: .06em; }
+.cc-outfit { max-width: 640px; }
+.cc-outfit-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cc-score { font-size: 12px; font-weight: 700; color: #6b564b; } .cc-score b { color: #3b261f; font-size: 15px; }
+.cc-view { width: auto; padding: 0 16px; }
+.cher-bubble p { white-space: pre-wrap; }
+.cher-assumptions { margin: -4px 4px 0; font-size: 11px; font-style: italic; color: #765e52; max-width: 560px; }
+.cher-privacy { margin: 6px 8px 0; font-size: 10px; color: #9b8276; }
+.cher-link-chip { display: flex; align-items: center; gap: 6px; padding: 4px 12px; font-size: 11px; color: #276b31; }
+.cher-bubble .cher-bubble-attach { display: block; margin-top: 6px; font-size: 11px; color: #9b3d65; }
+.cher-error .cher-bubble { border-color: #f1c6c2; background: #fff6f5; }
+@media (max-width: 740px) { .cc-product { flex-direction: column; } .cc-img { width: 100%; height: 150px; } .cc-piece, .cc-thumb { width: 72px; } .cc-thumb { height: 86px; } }
+.cc-occ { margin: -4px 0 8px; font-size: 11px; font-weight: 800; }
+.cc-occ-ok { color: #276b31; } .cc-occ-no { color: #8a5a00; }

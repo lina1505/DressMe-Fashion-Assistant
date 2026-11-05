@@ -1,0 +1,104 @@
+{
+  "closure_type": {
+    "applicability": 0.55,
+    "calibration_f1": 0.747410358565737,
+    "value": 0.0
+  },
+  "collar_presence": {
+    "applicability": 0.7,
+    "calibration_f1": 0.8441558441558441,
+    "value": 0.0
+  },
+  "collar_style": {
+    "applicability": 0.9,
+    "calibration_f1": 0.6967396158999553,
+    "value": 0.0
+  },
+  "hemline": {
+    "applicability": 0.55,
+    "calibration_f1": 0.6318458417849898,
+    "value": 0.0
+  },
+  "material": {
+    "applicability": 0.6,
+    "calibration_f1": 0.4191763982790412,
+    "value": 0.5,
+    "value_by_index": [
+      0.95,
+      0.95,
+      0.6,
+      0.8,
+      0.6,
+      0.95,
+      0.75,
+      0.65,
+      0.35,
+      0.7,
+      0.95,
+      0.65,
+      0.95
+    ]
+  },
+  "neckline": {
+    "applicability": 0.65,
+    "calibration_f1": 0.49932083672914973,
+    "value": 0.0
+  },
+  "pattern": {
+    "applicability": 0.75,
+    "calibration_f1": 0.8566961250849763,
+    "value": 0.0
+  },
+  "silhouette": {
+    "applicability": 0.7,
+    "calibration_f1": 0.5233157155281996,
+    "value": 0.0
+  },
+  "sleeve_length": {
+    "applicability": 0.7,
+    "calibration_f1": 0.8251031734737442,
+    "value": 0.0
+  },
+  "sleeve_shape": {
+    "applicability": 0.65,
+    "calibration_f1": 0.7349505840071878,
+    "value": 0.0
+  },
+  "sub_category": {
+    "applicability": 0.65,
+    "calibration_f1": 0.6180009945300844,
+    "value": 0.0
+  },
+  "surface_treatment": {
+    "applicability": 0.55,
+    "calibration_f1": 0.5499886647018817,
+    "value": 0.5,
+    "value_by_index": [
+      0.6,
+      0.6,
+      0.45,
+      0.6,
+      0.7,
+      0.3,
+      0.65,
+      0.6,
+      0.75,
+      0.45,
+      0.65,
+      0.75,
+      0.55,
+      0.5,
+      0.55,
+      0.55,
+      0.6,
+      0.5,
+      0.6,
+      0.75
+    ]
+  },
+  "waist_type": {
+    "applicability": 0.5,
+    "calibration_f1": 0.5735294117647058,
+    "value": 0.0
+  }
+}

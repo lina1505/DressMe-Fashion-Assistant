@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap');
+/* Should I Buy — same palette and fonts as the Shop. Everything is scoped under .sib-page. */
+.sib-page{--pink:#e94785;--choc:#4a302b;--line:#efd8cc;--cream:#fffaf5;--yes:#1b9e77;--maybe:#e6ab02;--no:#d95f02;
+  font-family:'DM Sans',sans-serif;min-height:100dvh;padding:0 clamp(17px,3.4vw,65px) 60px;color:var(--choc);box-sizing:border-box;
+  background:linear-gradient(118deg,#fffaf5 0%,#fffbf7 65%,#fff5ed 100%)}
+.sib-page *,.sib-page *::before,.sib-page *::after{box-sizing:border-box}
+.sib-page button,.sib-page input{font:inherit}.sib-page button{cursor:pointer}
+.sib-page :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.sib-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:77px;border-bottom:1px solid #efdcd0}
+.sib-logo{font:800 31px/1 'Playfair Display',Georgia,serif;color:#2b2022;text-decoration:none;letter-spacing:-1.6px}
+.sib-logo span,.sib-logo sup{color:var(--pink)}.sib-logo sup{font-size:12px;vertical-align:top}
+.sib-nav-links{display:flex;gap:10px}
+.sib-nav-links a{padding:10px 15px;border:1px solid #f1d5c6;border-radius:24px;color:#854356;background:#fff;font-size:12px;font-weight:800;text-decoration:none}
+.sib-eyebrow{font-size:10px;font-weight:900;color:var(--pink);letter-spacing:.17em}
+.sib-hero{padding:34px 0 18px;max-width:760px}
+.sib-hero h1{font:800 clamp(34px,4.2vw,58px)/1.1 'Playfair Display',Georgia,serif;letter-spacing:-2px;margin:12px 0 8px;color:#332025}
+.sib-hero h1 em{color:var(--pink);font-style:italic}
+.sib-hero p{margin:0;color:#8d6558;font-size:14px;line-height:1.55}
+.sib-tabs{display:flex;gap:8px;margin:10px 0 16px;flex-wrap:wrap}
+.sib-tabs button{padding:11px 18px;border:1px solid var(--line);border-radius:24px;background:#fff;color:#8b5e53;font-weight:800;font-size:13px}
+.sib-tabs button.is-active{background:var(--pink);border-color:var(--pink);color:#fff}
+.sib-panel,.sib-card{background:#fff;border:1px solid #f1ded2;border-radius:14px;padding:18px;box-shadow:0 7px 18px #79503c10}
+.sib-form{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.sib-form label,.sib-price-row label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;color:#7a5247;flex:1;min-width:200px}
+.sib-form input,.sib-price-row input{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--cream);color:var(--choc)}
+.sib-form button,.sib-price-row button,.sib-results button{padding:11px 18px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-weight:800;font-size:13px}
+.sib-form button:disabled,.sib-price-row button:disabled{opacity:.45;cursor:not-allowed}
+.sib-hint{font-size:12px;color:#956f62;margin:12px 0 0}.sib-hint a,.sib-notice a,.sib-budget a{color:var(--pink);font-weight:800}
+.sib-photo-form{align-items:center}.sib-preview{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.sib-results{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sib-results li{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid #f1ded2;border-radius:8px;background:#fff}
+.sib-results li.is-selected{border-color:var(--pink);box-shadow:0 0 0 2px #f8d3e1}
+.sib-results img,.sib-result-ph{width:100%;height:130px;object-fit:contain;background:#f8f2ec;border-radius:4px;display:grid;place-items:center;color:#c9a99b}
+.sib-results strong{font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sib-results small{font-size:11px;color:#947366}.sib-results button{margin-top:auto;padding:8px 10px;font-size:12px}
+.sib-price-row{display:flex;gap:12px;align-items:flex-end;margin-top:16px;flex-wrap:wrap;max-width:460px}
+.sib-loading,.sib-error{margin:22px 0;padding:16px 18px;border-radius:12px;font-size:14px}
+.sib-loading{background:#fff0f5;color:#b73169;font-weight:700}.sib-error{background:#fff1ea;color:#a3441d;border:1px solid #f4cdbb}
+.sib-result{margin-top:24px;padding:22px;border-radius:18px;background:#fff;border:2px solid var(--tone);box-shadow:0 12px 30px #79503c16}
+.sib-yes{--tone:var(--yes)}.sib-maybe{--tone:var(--maybe)}.sib-no{--tone:var(--no)}
+.sib-verdict{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.sib-verdict h2{font:800 clamp(34px,4vw,52px)/1.05 'Playfair Display',Georgia,serif;margin:6px 0;color:var(--tone)}
+.sib-verdict p{margin:0 0 12px;font-size:14px;color:#6b4a41;max-width:480px}
+.sib-meter{height:10px;width:min(360px,100%);background:#f3e6df;border-radius:8px;overflow:hidden}.sib-meter i{display:block;height:100%;background:var(--tone)}
+.sib-verdict small{display:block;margin-top:6px;font-size:11px;color:#947366}
+.sib-candidate{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--cream);max-width:340px}
+.sib-candidate img,.sib-candidate-ph{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:8px;flex:none;display:grid;place-items:center;color:#c9a99b}
+.sib-candidate div{display:flex;flex-direction:column;gap:3px;min-width:0}.sib-candidate strong{font-size:13px}.sib-candidate small{font-size:11px;color:#947366}.sib-candidate b{font-size:17px}
+.sib-flags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.sib-flags span{font-size:11px;font-weight:800;padding:6px 11px;border-radius:20px;background:#fff0cc;color:#8a5b12}
+.sib-notice{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:#fff8e6;color:#7a5a1a;font-size:13px}
+.sib-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:18px}
+.sib-card h3{margin:0 0 12px;font:800 20px 'Playfair Display',Georgia,serif}
+.sib-reasons{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.45}
+.sib-bar{display:grid;grid-template-columns:110px 1fr 30px;align-items:center;gap:8px;margin:8px 0;font-size:12px;font-weight:700}
+.sib-bar div{height:8px;background:#f3e6df;border-radius:6px;overflow:hidden}.sib-bar i{display:block;height:100%;background:var(--pink)}.sib-bar b{text-align:right}
+.sib-budget{margin:14px 0 0;font-size:13px;color:#6b4a41}
+.sib-outfits{margin-top:16px}.sib-outfit{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid #f4e5dc}
+.sib-outfit:first-of-type{border-top:0}.sib-outfit-pieces{display:flex;gap:8px;flex-wrap:wrap}
+.sib-thumb{width:84px;height:100px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#f8f2ec;display:grid;place-items:center;position:relative;overflow:hidden}
+.sib-thumb img{width:100%;height:100%;object-fit:contain}.sib-thumb-new em{position:absolute;bottom:0;left:0;right:0;background:var(--pink);color:#fff;font-size:8px;font-weight:900;text-align:center;padding:2px;font-style:normal;letter-spacing:.06em}
+.sib-thumb-missing{color:#c9a99b}.sib-shimmer{animation:sib-pulse 1.2s ease-in-out infinite}@keyframes sib-pulse{50%{opacity:.5}}
+.sib-chip{font-size:12px;font-weight:800;color:#b73169;background:#f8e9ef;padding:6px 12px;border-radius:20px}
+.sib-disclaimer{margin:18px 0 0;font-size:11px;color:#947366}
+@media (max-width:760px){.sib-grid{grid-template-columns:1fr}.sib-bar{grid-template-columns:96px 1fr 28px}}
+
+/* --- entry choices + actions (catalog search removed: the Shop already has the product cards) --- */
+.sib-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:6px}
+.sib-choice h2{margin:0 0 8px;font:800 22px 'Playfair Display',Georgia,serif}
+.sib-choice p{margin:0 0 14px;font-size:14px;line-height:1.5;color:#6b4a41}
+.sib-choice .sib-hint{margin-top:12px}
+.sib-button{display:inline-block;padding:11px 18px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-weight:800;font-size:13px;text-decoration:none}
+.sib-button-ghost{background:#fff;color:#b73169;border:1px solid #f1d5c6}
+.sib-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+
+/* --- link tab --- */
+.sib-panel-title{margin:0 0 12px;font:800 22px 'Playfair Display',Georgia,serif}
+.sib-panel-text{margin:0 0 14px;font-size:14px;line-height:1.5;color:#6b4a41}
+.sib-form label.sib-grow{flex:3 1 320px}
+.sib-form label.sib-grow input{width:100%}
+.sib-linkbtn{padding:0;border:0;background:none;color:var(--pink);font-weight:800;font-size:12px;text-decoration:underline;cursor:pointer}
+.sib-error p{margin:0}.sib-error .sib-linkbtn{margin-top:8px;font-size:13px}
+.sib-source{font-size:11px;font-weight:800;color:var(--pink);text-decoration:none;word-break:break-all}
+.sib-source:hover{text-decoration:underline}

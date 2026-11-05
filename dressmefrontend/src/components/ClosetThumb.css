@@ -1,0 +1,5 @@
+.dm-thumb { width: 84px; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid #ead7c7; background: #f8f2ec; display: grid; place-items: center; overflow: hidden; }
+.dm-thumb-missing { color: #c9a99b; }
+.dm-shimmer { animation: dm-thumb-pulse 1.2s ease-in-out infinite; }
+@keyframes dm-thumb-pulse { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .dm-shimmer { animation: none; } }

@@ -1,0 +1,67 @@
+{
+  "session_id": "139b1054-4b15-46eb-909f-d1059114bc68",
+  "user_id": "b776b4d4-0d34-4c02-9d3d-af6c30f0e675",
+  "created_at": "2026-10-31T10:59:11.790813+00:00",
+  "original_is_dress": false,
+  "core": {
+    "upper": "84e3dca8-ce8b-4e06-803d-8c813400605e",
+    "lower": "5dafec9f-1ed3-4d95-a41c-d5ceaac24143",
+    "onepiece": null
+  },
+  "steps": [
+    {
+      "image_id": "fa01060d-b0d6-446a-8c59-28d3f98f5512",
+      "stage": "core",
+      "core": {
+        "upper": "84e3dca8-ce8b-4e06-803d-8c813400605e",
+        "lower": "5dafec9f-1ed3-4d95-a41c-d5ceaac24143",
+        "onepiece": null
+      },
+      "meta": {
+        "seconds": 31.91,
+        "width": 368,
+        "height": 640,
+        "refs": 3,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "core"
+      }
+    },
+    {
+      "image_id": "2bc84d2c-ab60-4a94-979f-a4b252397ae8",
+      "stage": "accessory",
+      "kind": "glasses",
+      "item_id": "cb76b099-ac1a-4e6d-9712-3f7a824bfb02",
+      "meta": {
+        "seconds": 25.05,
+        "width": 368,
+        "height": 640,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "glasses"
+      }
+    },
+    {
+      "image_id": "99ab71a5-599e-4d42-b029-25b15573f949",
+      "stage": "accessory",
+      "kind": "bracelet",
+      "item_id": "7342f43f-cd1b-41db-a119-da48072d32ce",
+      "meta": {
+        "seconds": 24.84,
+        "width": 368,
+        "height": 640,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "bracelet"
+      }
+    }
+  ],
+  "updated_at": "2026-10-31T11:04:28.558993+00:00"
+}

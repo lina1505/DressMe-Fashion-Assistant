@@ -1,0 +1,675 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap');
+/* My Mirror — quiet one-screen composition. No second mirror: the SVG renders the photo
+   inside the gold mirror already embedded in mirror-room-dressme.png. */
+.dm-mirror-page{
+  --ink:#45292b;--muted:#755449;--pink:#ea6696;--gold:#c79655;
+  position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;
+  isolation:isolate;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;
+  background:linear-gradient(180deg,#d5a783 0%,#deb68f 100%);
+}
+.dm-mirror-page *{box-sizing:border-box}
+.dm-mirror-page button{font:inherit;cursor:pointer}
+.dm-mirror-page button:disabled{opacity:.46;cursor:not-allowed}
+.dm-mirror-page button:focus-visible{outline:3px solid #d9387c;outline-offset:2px}
+.dm-mirror-scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.dm-mirror-photo-background{opacity:.44;filter:blur(17px)}
+.dm-mirror-person-photo{animation:dm-reveal 1.5s cubic-bezier(.2,.7,.2,1) both}
+.dm-mirror-sparkles{fill:#ffe69b;stroke:#b37a30;stroke-width:.7;paint-order:stroke;
+  font-family:Georgia,serif;font-size:42px;pointer-events:none;animation:dm-sparks-fade 1.9s ease both}
+.dm-mirror-sparkles text:nth-child(2){font-size:29px;animation-delay:.2s}
+.dm-mirror-sparkles text:nth-child(3){font-size:34px;animation-delay:.3s}
+.dm-mirror-working-glow{animation:dm-breathe 2s ease-in-out infinite}
+.dm-mirror-busy-symbol{fill:#ffdb81;font:90px Georgia,serif;animation:dm-breathe 1.4s ease-in-out infinite}
+
+/* Compact photo controls, anchored to the bottom of the real mirror. */
+.dm-mirror-tools{position:absolute;z-index:4;left:clamp(18px,9.5vw,170px);
+  bottom:clamp(15px,3.8vh,38px);width:clamp(260px,28vw,435px);
+  padding:7px 9px 6px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.83);background:rgba(255,246,233,.91);
+  box-shadow:0 3px 12px rgba(79,43,26,.16);backdrop-filter:blur(7px)}
+.dm-mirror-tools-top{display:grid;grid-template-columns:1.18fr 1fr;gap:6px;align-items:stretch}
+.dm-mirror-photo-btn{min-height:35px;padding:7px 6px;background:#efa5be;border:1px solid #d982a1;
+  border-radius:10px;color:#603544;font-size:11px!important;font-weight:800!important}
+.dm-mirror-tools-actions{display:flex;gap:5px}
+.dm-mirror-tools-actions button{flex:1;min-width:0;background:rgba(255,255,255,.6);border:1px solid #ddc2ac;
+  border-radius:10px;color:#725246;padding:5px 2px;font-size:10px!important;font-weight:750!important}
+.dm-mirror-photo-tip{margin:5px 0 0;font-size:9px;line-height:1.3;text-align:center;color:#795d4c}
+
+/* Right content has a MAX height, not a full-height forced form. More of the room is visible. */
+.dm-mirror-workspace{position:absolute;z-index:3;right:clamp(16px,3.25vw,62px);
+  top:clamp(115px,15.5vh,164px);width:clamp(550px,49vw,824px);
+  max-height:calc(100dvh - clamp(130px,17.5vh,178px));display:flex;flex-direction:column;gap:10px;min-height:0}
+.dm-mirror-workspace-heading{width:fit-content;max-width:100%;display:flex;align-items:center;gap:18px;
+  padding:9px 17px 9px 18px;border:1px solid rgba(255,255,255,.8);border-radius:15px;
+  background:rgba(255,247,236,.95);box-shadow:0 3px 10px rgba(79,43,26,.15)}
+.dm-mirror-workspace-heading h1{margin:0;color:#44292c;white-space:nowrap;
+  font:800 clamp(25px,2.1vw,34px)/1.1 'Playfair Display',serif;letter-spacing:-.8px}
+.dm-mirror-workspace-heading h1 em{color:#946047;font-style:italic}
+.dm-mirror-workspace-heading h1 b{font:600 19px 'DM Sans',sans-serif;color:var(--pink)}
+.dm-mirror-worker{flex:0 0 auto;padding:6px 10px;font-size:10px!important;font-weight:750!important;
+  border-radius:22px;background:#fff9f1;border:1px solid #e0c5b0;color:#755345}
+.dm-mirror-worker.connected{color:#326f51;border-color:#b8d7c1}
+
+/* Small boutique trays, not large form fields. The photo remains visually dominant. */
+.dm-mirror-panel{min-height:0;height:clamp(198px,27.5vh,258px);
+  padding:12px 15px;display:flex;flex-direction:column;gap:8px;
+  border-radius:15px;border:1px solid rgba(255,255,255,.9);
+  background:rgba(255,248,239,.91);backdrop-filter:blur(7px);
+  box-shadow:0 4px 14px rgba(76,41,28,.15)}
+.dm-mirror-panel:has(.dm-mirror-inventory-empty){height:clamp(164px,19vh,186px)}
+.dm-mirror-panel-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:9px}
+.dm-mirror-panel-head h2{margin:0;color:#4a292d;
+  font:800 clamp(19px,1.65vw,25px)/1.12 'Playfair Display',serif;letter-spacing:-.4px}
+.dm-mirror-panel-head h2 i{font-style:normal;color:#e94f8a}
+.dm-mirror-tabbar{flex:0 0 auto;display:flex;gap:5px;min-height:30px;
+  align-items:center;overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+  scrollbar-width:none}
+.dm-mirror-tabbar::-webkit-scrollbar{display:none}
+.dm-mirror-tabbar button{flex:0 0 auto;padding:6px 9px;font-size:10px!important;font-weight:750!important;
+  color:#6e4d41;background:rgba(255,255,255,.48);border:1px solid #e1c5b2;border-radius:18px}
+.dm-mirror-tabbar button.active{background:#f4bbcf;border-color:#d58ba5;color:#502c3b}
+.dm-mirror-accessory-tabs button.active{background:#f8e09d;border-color:#d4ad5e;color:#533d2b}
+.dm-mirror-items{display:flex;align-items:stretch;gap:9px;min-height:0;flex:1 1 auto;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:1px 2px 4px;
+  scrollbar-width:thin;scrollbar-color:#d9b9a3 transparent}
+.dm-mirror-piece{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
+  flex:0 0 clamp(90px,7vw,116px);padding:4px 4px 6px;min-height:0;
+  border:2px solid #fff;border-radius:4px;background:#fffdfa;
+  scroll-snap-align:start;box-shadow:1px 2px 0 #cfaf99;transition:transform .18s ease}
+.dm-mirror-piece:hover,.dm-mirror-piece.selected{transform:translateY(-2px);border-color:#e4a658}
+.dm-mirror-piece-image{width:100%;min-height:0;flex:1;display:grid;place-items:center;overflow:hidden;
+  background:#fcf0e9;background-image:radial-gradient(#f7d8e2 1px,transparent 1px);background-size:12px 12px}
+.dm-mirror-piece-image img{width:100%;height:100%;object-fit:contain}
+.dm-mirror-piece strong{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  font-size:10px;color:#583639}
+.dm-mirror-piece small{font-size:9px;color:#957365}
+.dm-mirror-piece-check{position:absolute;right:0;top:0;width:19px;height:19px;display:grid;place-items:center;
+  border-radius:50%;background:#e76896;color:#fff;font-size:11px;font-weight:900}
+/* Empty states stay a short, quiet line, not a huge dashed rectangle. */
+.dm-mirror-inventory-empty{flex:1 1 auto;min-height:0;display:flex;gap:4px;align-items:center;
+  justify-content:flex-start;margin:0;padding:0 3px;font-size:11px;color:#816453;
+  border:0;background:transparent}
+.dm-mirror-inventory-empty button{border:0;padding:2px 0;background:transparent;
+  color:#b34d77;text-decoration:underline;font-size:11px!important;font-weight:750!important}
+.dm-mirror-panel-bottom{flex:0 0 auto;display:flex;gap:8px;align-items:center;
+  justify-content:space-between;min-height:33px}
+.dm-mirror-active{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;
+  font-size:9px;color:#73594b;max-width:calc(100% - 200px);scrollbar-width:none}
+.dm-mirror-active span{border-radius:10px;background:#fff1c7;padding:3px 7px}
+.dm-mirror-generate{flex:0 0 auto;margin-left:auto;min-width:188px;
+  padding:7px 14px;min-height:33px;max-width:100%;border:1px solid #c7a388;
+  border-radius:9px;color:#542f35;font-size:11px!important;font-weight:850!important;
+  box-shadow:1px 2px 0 #ba9e87}
+.dm-mirror-generate.yellow{background:#f7dd89}
+.dm-mirror-generate.pink{background:#f5bace}
+/* Status is an OVERLAY only when necessary, not a persistent fourth panel. */
+.dm-mirror-feedback{position:fixed;bottom:14px;right:clamp(14px,3.25vw,62px);z-index:5;
+  min-height:0;max-width:100%;width:max-content;padding:8px 12px;
+  background:rgba(255,247,237,.97);border:1px solid rgba(255,255,255,.95);
+  border-radius:10px;box-shadow:0 2px 12px rgba(69,40,28,.15)}
+.dm-mirror-feedback p{margin:0;max-width:540px;color:#694a3e;text-align:left;
+  font-size:11px;line-height:1.3}
+.dm-mirror-feedback .dm-mirror-error{color:#a22e55;font-weight:700}
+@keyframes dm-reveal{0%{opacity:0;filter:blur(18px) brightness(1.3)}35%{opacity:.3;filter:blur(8px)}100%{opacity:1;filter:none}}
+@keyframes dm-sparks-fade{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+@keyframes dm-breathe{0%,100%{opacity:.45}50%{opacity:.95}}
+@media(max-height:750px){
+  .dm-mirror-workspace{top:clamp(86px,12vh,108px);gap:6px;max-height:calc(100dvh - 99px)}
+  .dm-mirror-workspace-heading{padding:6px 12px}
+  .dm-mirror-workspace-heading h1{font-size:26px}
+  .dm-mirror-panel{height:clamp(160px,27vh,202px);padding:7px 11px;gap:5px}
+  .dm-mirror-panel:has(.dm-mirror-inventory-empty){height:clamp(140px,22vh,160px)}
+  .dm-mirror-panel-head h2{font-size:20px}
+  .dm-mirror-tabbar{min-height:27px}.dm-mirror-tabbar button{padding:4px 8px}
+  .dm-mirror-generate{min-height:29px;padding:5px 10px}
+  .dm-mirror-tools{padding:6px 8px}
+}
+@media(max-width:1180px){
+  .dm-mirror-workspace{right:12px;width:clamp(480px,54vw,650px)}
+  .dm-mirror-tools{left:4vw;width:30vw}
+}
+@media(max-width:900px){
+  .dm-mirror-workspace{right:6px;width:59vw}
+  .dm-mirror-tools{left:8px;width:32vw}
+  .dm-mirror-tools-top{grid-template-columns:1fr}
+  .dm-mirror-panel-head h2{font-size:19px}
+}
+@media(max-width:650px){
+  /* A scaled two-column control layout. The page itself still does not scroll. */
+  .dm-mirror-workspace{right:5px;top:65px;width:58vw;gap:5px}
+  .dm-mirror-workspace-heading{padding:5px 8px;gap:6px}
+  .dm-mirror-workspace-heading h1{font-size:19px}
+  .dm-mirror-worker{font-size:8px!important;padding:4px 6px}
+  .dm-mirror-panel{height:clamp(145px,28vh,180px);padding:7px;gap:4px}
+  .dm-mirror-panel:has(.dm-mirror-inventory-empty){height:clamp(125px,22vh,155px)}
+  .dm-mirror-panel-head h2{font-size:16px}
+  .dm-mirror-tabbar button{font-size:9px!important;padding:4px 7px}
+  .dm-mirror-piece{flex-basis:76px}.dm-mirror-piece strong{font-size:9px}
+  .dm-mirror-generate{min-width:0;font-size:9px!important}
+  .dm-mirror-active{display:none}
+  .dm-mirror-tools{left:4px;width:40%;bottom:5px;padding:5px}
+  .dm-mirror-photo-tip{display:none}
+  .dm-mirror-photo-btn{font-size:9px!important}
+  .dm-mirror-tools-actions button{font-size:9px!important}
+  .dm-mirror-feedback p{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dm-mirror-person-photo,.dm-mirror-sparkles,.dm-mirror-working-glow,.dm-mirror-busy-symbol{animation:none!important}
+  .dm-mirror-sparkles{display:none}
+}
+
+
+/* --- DressMe delicate Clueless transition / atmospheric whispers --- */
+.dm-mirror-ambient{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.dm-mirror-whisper{position:absolute;display:block;white-space:nowrap;
+  color:#fff8e9;font-family:'Playfair Display',Georgia,serif;font-size:clamp(11px,1.02vw,16px);
+  font-style:italic;font-weight:700;letter-spacing:.08em;text-shadow:0 1px 8px #6c3f3366;
+  opacity:.23;animation:dm-whisper-floating 8s ease-in-out infinite}
+.dm-mirror-whisper.whisper-one{top:20%;left:3.6%;transform:rotate(-7deg);animation-delay:-2s}
+.dm-mirror-whisper.whisper-two{bottom:24%;left:2.8%;font-size:clamp(9px,.83vw,13px);transform:rotate(5deg);animation-delay:-6s}
+.dm-mirror-whisper.whisper-three{bottom:6%;left:46%;font-size:clamp(9px,.9vw,13px);animation-delay:-4s}
+.dm-mirror-tiny-star{position:absolute;color:#ffeec2;font-size:clamp(12px,1.2vw,18px);
+  text-shadow:0 0 8px #fff6d088;opacity:.28;animation:dm-tiny-twinkle 6.5s ease-in-out infinite}
+.dm-mirror-tiny-star.tiny-one{top:15%;left:13%;animation-delay:-3s}
+.dm-mirror-tiny-star.tiny-two{bottom:14%;left:43%;animation-delay:-1s}
+.dm-mirror-tiny-star.tiny-three{top:62%;left:4%;animation-delay:-5s}
+@keyframes dm-whisper-floating{0%,100%{opacity:.19;translate:0 0}50%{opacity:.33;translate:0 -4px}}
+@keyframes dm-tiny-twinkle{0%,100%{opacity:.15;scale:.87}50%{opacity:.4;scale:1.06}}
+/* Closet -> Mirror reveal: the light follows the exit veil, then dissolves around the real mirror. */
+.dm-mirror-portal{
+  position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden;
+  display:grid;place-items:center;
+  background:radial-gradient(ellipse at 29% 52%,rgba(255,251,231,1) 0%,rgba(255,240,211,.98) 43%,rgba(241,199,171,.97) 100%);
+  animation:dm-portal-reveal 1.05s cubic-bezier(.22,.68,.31,1) both;
+}
+.dm-mirror-portal-glow{position:absolute;inset:-70%;opacity:.7;
+  background:conic-gradient(from 110deg at 32% 51%,transparent 0deg,rgba(255,255,237,.65) 40deg,transparent 90deg,rgba(255,220,164,.35) 145deg,transparent 190deg);
+  animation:dm-portal-glow-turn 1.15s ease-out both}
+.dm-mirror-portal-caption{z-index:1;color:#86503d;letter-spacing:.11em;
+  font:italic 600 clamp(12px,1.15vw,18px) 'Playfair Display',Georgia,serif;
+  text-shadow:0 1px 8px #fff9e8;
+  animation:dm-portal-word 1s ease-in-out both}
+.dm-mirror-portal-star{position:absolute;z-index:1;color:#fff8c6;text-shadow:0 0 18px #e7ac58;
+  animation:dm-portal-star-dance 1s ease-out both}
+.dm-mirror-portal-star.star-one{font-size:34px;left:29%;top:30%}
+.dm-mirror-portal-star.star-two{font-size:24px;left:52%;top:43%;animation-delay:.05s}
+.dm-mirror-portal-star.star-three{font-size:27px;left:42%;top:71%;animation-delay:.12s}
+@keyframes dm-portal-reveal{
+  0%{opacity:1;clip-path:inset(0 0 0 0);filter:brightness(1.08)}
+  45%{opacity:.96;clip-path:inset(0 0 0 0)}
+  82%{opacity:.35;clip-path:inset(0 0 0 0)}
+  100%{opacity:0;visibility:hidden;clip-path:inset(0 0 0 0);filter:none}
+}
+@keyframes dm-portal-glow-turn{0%{transform:rotate(-13deg) scale(.9)}100%{transform:rotate(18deg) scale(1.14)}}
+@keyframes dm-portal-word{0%{opacity:0;transform:translateY(11px) scale(.97)}27%{opacity:.88;transform:none}65%{opacity:.88}100%{opacity:0;transform:translateY(-11px) scale(1.04)}}
+@keyframes dm-portal-star-dance{0%{opacity:0;transform:translateY(20px) scale(.48)}40%{opacity:.95}100%{opacity:0;transform:translateY(-18px) scale(1.2)}}
+@media(max-width:900px){
+  .dm-mirror-whisper.whisper-two,.dm-mirror-whisper.whisper-three{display:none}
+}
+@media(max-height:660px){
+  .dm-mirror-workspace{top:clamp(58px,9vh,76px);max-height:calc(100dvh - 80px)}
+  .dm-mirror-whisper{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .dm-mirror-whisper,.dm-mirror-tiny-star,.dm-mirror-portal,.dm-mirror-portal-caption,.dm-mirror-portal-star{animation:none!important}
+  .dm-mirror-portal{display:none}
+}
+
+/* DressMe shared visual language: same transparent floating bar as My Closet. */
+.dm-mirror-closet-navbar{position:absolute;z-index:9;top:13px;left:clamp(16px,2.8vw,48px);
+  right:clamp(16px,2.8vw,48px);height:51px;padding:0 19px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  border:1px solid rgba(255,255,255,.48);border-radius:17px;
+  background:rgba(255,246,230,.105);-webkit-backdrop-filter:blur(5px) saturate(1.04);
+  backdrop-filter:blur(5px) saturate(1.04);box-shadow:0 3px 14px rgba(71,41,25,.055)}
+.dm-mirror-closet-logo{flex:0 0 auto;border:0;background:transparent;color:#26191a;
+  font-family:'Playfair Display',Georgia,serif!important;
+  font-size:clamp(26px,2.1vw,33px)!important;font-weight:800!important;
+  letter-spacing:-1.9px;line-height:1}
+.dm-mirror-closet-logo span,.dm-mirror-closet-logo sup{color:#e64c87}
+.dm-mirror-closet-logo sup{display:inline-block;vertical-align:top;font-size:13px;letter-spacing:0;
+  animation:dm-mirror-logo-twinkle 3s ease-in-out infinite}
+.dm-mirror-closet-navright{display:flex;align-items:center;gap:17px;flex-shrink:0}
+.dm-mirror-closet-back{border:0;background:transparent;color:#493129;
+  font-size:12px!important;font-weight:700!important;white-space:nowrap;
+  transition:color .2s,transform .2s}
+.dm-mirror-closet-back:hover{color:#e64c87;transform:translateX(-3px)}
+.dm-mirror-closet-profile-wrap{position:relative}
+.dm-mirror-closet-profile{display:flex;align-items:center;gap:7px;
+  border:1px solid rgba(255,255,255,.7);background:rgba(255,250,241,.75);
+  border-radius:35px;padding:3px 10px 3px 3px;color:#2b2020;
+  font-size:12px!important;font-weight:700!important;white-space:nowrap}
+.dm-mirror-closet-avatar{width:29px;height:29px;display:grid;place-items:center;
+  border-radius:50%;border:2px solid #fff9f3;
+  background:linear-gradient(135deg,#f4b7cd,#e88eae);font:17px 'Playfair Display',Georgia,serif}
+.dm-mirror-closet-profile-menu{position:absolute;top:calc(100% + 12px);right:0;width:195px;
+  display:grid;gap:8px;padding:12px;background:#fff9ef;border:1px solid #f4ddcc;
+  border-radius:15px;box-shadow:0 14px 30px #45281f30}
+.dm-mirror-closet-profile-menu button{border:0;border-radius:7px;padding:9px 10px;
+  text-align:left;background:#f9e6e3;color:#493129;font-size:11px!important}
+.dm-mirror-closet-profile-menu button:hover{background:#f4d0de}
+@keyframes dm-mirror-logo-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.8)}}
+@media(max-width:650px){
+  .dm-mirror-closet-navbar{left:10px;right:10px;top:8px;height:44px;padding:0 8px}
+  .dm-mirror-closet-logo{font-size:22px!important}
+  .dm-mirror-closet-navright{gap:7px}
+  .dm-mirror-closet-back span,.dm-mirror-profile-text{display:none}
+  .dm-mirror-closet-back{font-size:16px!important}
+  .dm-mirror-closet-avatar{height:26px;width:26px}
+  .dm-mirror-closet-profile{padding:2px 5px;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dm-mirror-closet-logo sup,.dm-mirror-portal-glow{animation:none!important}
+  .dm-mirror-portal{display:none!important}
+}
+
+
+/* --- FINAL NAVBAR FIX: leave the existing gold mirror completely unobstructed.
+   Keep Closet logo at left and navigation at right; remove only the connecting glass bar. --- */
+.dm-mirror-page .dm-mirror-closet-navbar {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding-inline: 0;
+}
+.dm-mirror-page .dm-mirror-closet-logo {
+  padding: 7px 13px;
+  border: 1px solid rgba(255,255,255,.50);
+  border-radius: 14px;
+  background: rgba(255,247,235,.66);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 3px 14px rgba(71,41,25,.07);
+}
+.dm-mirror-page .dm-mirror-closet-navright {
+  padding: 4px 8px;
+  border: 1px solid rgba(255,255,255,.50);
+  border-radius: 15px;
+  background: rgba(255,247,235,.48);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 3px 14px rgba(71,41,25,.07);
+}
+@media (max-width:650px) {
+  .dm-mirror-page .dm-mirror-closet-logo { padding: 5px 8px; }
+  .dm-mirror-page .dm-mirror-closet-navright { padding: 3px 5px; }
+}
+
+
+/* DressMe — BALANCED MIRROR: 10% smaller and centred in the left-hand area.
+   The background and the private user's photo belong to the SAME SVG scene,
+   so both scale together (no misalignment or second mirror).
+   SVG xMinYMin meet + 1.04 gives approx. 0.956 native pixels per viewBox unit
+   on a 1768x864 screen, vs. 1.057 before: a ~9.6% reduction. */
+.dm-mirror-page {
+  /* Fill the narrow side margins where the 10%-smaller SVG no longer reaches.
+     This image is already in src/assets and stays behind the single real mirror. */
+  background: #d7ac87 url('../assets/mirror-room-dressme.png') center top / cover no-repeat;
+}
+.dm-mirror-page .dm-mirror-scene {
+  transform: scale(1.04);
+  transform-origin: left top;
+  /* The resized room blends into its own photograph at the right edge.
+     The gold mirror and the entire model are well outside this fade. */
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 80%, transparent 94%);
+  mask-image: linear-gradient(to right, #000 0%, #000 80%, transparent 94%);
+}
+@media (min-width:1181px) {
+  .dm-mirror-page .dm-mirror-tools {
+    /* Moves the controls beneath the recentered photographic mirror. */
+    left: clamp(100px, 15.5vw, 255px);
+    width: clamp(270px, 24vw, 416px);
+  }
+}
+
+
+/* ========================================================================
+   DressMe My Mirror — thumbnail fix (only the existing Closet Polaroids).
+   Previous .dm-mirror-piece-image had flex:1 + min-height:0, so the browser
+   could collapse the photo to 0px even when the authenticated blob had loaded.
+   This reserves visible image space without touching the mirror or navbar.
+   ======================================================================== */
+.dm-mirror-page .dm-mirror-panel:not(:has(.dm-mirror-inventory-empty)) {
+  height: clamp(251px, 32vh, 286px);
+}
+.dm-mirror-page .dm-mirror-items {
+  flex: 1 1 auto;
+  min-height: 115px;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.dm-mirror-page .dm-mirror-piece {
+  flex: 0 0 clamp(100px, 7.2vw, 120px);
+  align-self: flex-start;
+  height: 132px;
+  min-height: 132px;
+  max-height: 100%;
+  padding: 5px 5px 7px;
+  gap: 3px;
+  border-radius: 6px;
+  background: #fffefa;
+}
+.dm-mirror-page .dm-mirror-piece-image {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 91px;
+  min-height: 91px;
+  max-height: 91px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #f8eee7;
+  background-image: radial-gradient(#f7d8e2 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+.dm-mirror-page .dm-mirror-piece-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 91px;
+  object-fit: contain;
+  object-position: center;
+}
+.dm-mirror-page .dm-mirror-piece-image-fallback {
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  color: #d6a7ae;
+  font-size: 24px;
+}
+.dm-mirror-page .dm-mirror-piece strong,
+.dm-mirror-page .dm-mirror-piece small {
+  display: block;
+  flex: 0 0 auto;
+  max-width: 100%;
+  line-height: 1.2;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dm-mirror-page .dm-mirror-piece-check {
+  z-index: 1;
+  top: 3px; right: 3px;
+}
+@media (max-height: 750px) {
+  .dm-mirror-page .dm-mirror-panel:not(:has(.dm-mirror-inventory-empty)) {
+    height: clamp(209px, 29vh, 237px);
+  }
+  .dm-mirror-page .dm-mirror-items { min-height: 75px; }
+  .dm-mirror-page .dm-mirror-piece {
+    height: 95px; min-height: 95px;
+    flex-basis: clamp(78px, 7vw, 100px);
+    padding: 3px 4px 5px;
+    gap: 2px;
+  }
+  .dm-mirror-page .dm-mirror-piece-image,
+  .dm-mirror-page .dm-mirror-piece-image img {
+    height: 60px; min-height: 60px; max-height: 60px;
+  }
+}
+@media (max-width: 650px) {
+  .dm-mirror-page .dm-mirror-panel:not(:has(.dm-mirror-inventory-empty)) {
+    height: clamp(181px, 28vh, 210px);
+  }
+  .dm-mirror-page .dm-mirror-piece {
+    flex-basis: 75px; height: 89px; min-height: 89px;
+  }
+  .dm-mirror-page .dm-mirror-piece-image,
+  .dm-mirror-page .dm-mirror-piece-image img {
+    height: 56px; min-height: 56px; max-height: 56px;
+  }
+}
+
+/* Saved Look CTA: a compact floating strip outside the garment panels. */
+.dm-mirror-save-strip{position:absolute;z-index:6;left:clamp(18px,9.5vw,170px);top:clamp(95px,14vh,137px);max-width:clamp(260px,28vw,435px);width:calc(100% - 30px);border:1px solid #ffecdf;border-radius:16px;background:rgba(255,247,232,.94);box-shadow:0 4px 18px #63361b26;backdrop-filter:blur(7px);padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#653c35}
+.dm-mirror-save-strip>div{flex:1 1 100%;display:flex;flex-direction:column;gap:3px}
+.dm-mirror-save-strip strong{font-size:12px}.dm-mirror-save-strip span{font-size:10px;line-height:1.3}
+.dm-mirror-save-strip button{min-height:32px;border-radius:10px;padding:7px 10px;font-size:10px!important;font-weight:800!important}
+.dm-mirror-save-btn{background:#f3b3cd;color:#592f43;border:1px solid #d684a5;flex:1}
+.dm-mirror-save-btn:disabled{opacity:.5;cursor:not-allowed}
+.dm-mirror-saved-link{background:#fffaf0;color:#674e3d;border:1px solid #dac3a7;flex:0 0 auto}
+.dm-mirror-profile-email{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 12px;color:#856b5f;font-size:10px}
+.dm-mirror-save-backdrop{position:fixed;inset:0;z-index:90;background:#342025a6;display:grid;place-items:center;padding:20px}
+.dm-mirror-save-modal{position:relative;background:#fff9ed;border:2px solid #fff;border-radius:23px;max-width:480px;width:100%;padding:31px;box-shadow:0 24px 85px #1e0e1673;color:#4d3031;font-family:'DM Sans',sans-serif}
+.dm-mirror-save-eyebrow{color:#b96482;font-size:11px;font-weight:800;letter-spacing:.15em}
+.dm-mirror-save-modal h2{font:800 31px 'Playfair Display',serif;color:#4c2934;margin:8px 0 10px}
+.dm-mirror-save-modal h2 em{color:#c16c8d}
+.dm-mirror-save-modal p{font-size:13px;line-height:1.6;margin:0 0 22px;color:#886c5a}
+.dm-mirror-save-modal label{display:block;font-size:11px;font-weight:800;margin-bottom:7px}
+.dm-mirror-save-modal input{width:100%;height:47px;background:#fff;border:1px solid #d9bbaf;border-radius:12px;padding:10px 13px;color:#4d3031}
+.dm-mirror-save-modal-actions{display:flex;gap:10px;margin-top:20px}
+.dm-mirror-save-modal-actions button{flex:1;border:1px solid #d9bbaf;padding:11px;border-radius:11px;background:#fff4e6;color:#6c493c;cursor:pointer}
+.dm-mirror-save-modal-actions .dm-mirror-confirm-save{background:#f5cb73;border-color:#d9a748;font-weight:850}
+.dm-mirror-modal-close{position:absolute;right:15px;top:13px;border:0;background:transparent;font-size:24px;color:#815f61;cursor:pointer}
+.dm-mirror-save-alert{margin:12px 0 0!important;color:#a33057!important}
+@media(max-width:900px){.dm-mirror-save-strip{top:auto;bottom:90px;left:9px;width:32vw;max-width:none;padding:8px}.dm-mirror-save-strip span{display:none}}
+@media(max-width:650px){.dm-mirror-save-strip{bottom:78px;width:39vw}.dm-mirror-save-strip button{width:100%;min-height:25px;padding:4px;font-size:9px!important}}
+/* Desktop final override: keep CTA inside the right control column, never over the person's face. */
+.dm-mirror-save-strip{position:relative;z-index:5;top:auto;bottom:auto;left:auto;right:auto;width:100%;max-width:100%;padding:8px 12px;gap:6px;flex:0 0 auto}
+.dm-mirror-save-strip>div{flex:1 1 180px}.dm-mirror-save-strip>div span{display:block}
+.dm-mirror-save-strip .dm-mirror-save-btn{flex:0 0 auto;min-width:130px}
+.dm-mirror-save-strip .dm-mirror-saved-link{flex:0 0 auto}
+@media(max-width:900px){.dm-mirror-save-strip{position:relative;top:auto;bottom:auto;left:auto;right:auto;width:100%;max-width:none;padding:7px}.dm-mirror-save-strip>div span{display:none}.dm-mirror-save-strip button{min-width:0}}
+@media(max-width:650px){.dm-mirror-save-strip{position:relative;top:auto;bottom:auto;left:auto;right:auto;width:100%;padding:5px;gap:3px}.dm-mirror-save-strip>div{flex:1 1 100%}.dm-mirror-save-strip>div strong{font-size:10px}.dm-mirror-save-strip button{min-width:0!important;width:auto!important;flex:1!important;min-height:24px;padding:4px 2px;font-size:9px!important}}
+
+/* ================================================================
+   Hanging Save-the-Look Polaroid — attached to the GOLD MIRROR FRAME.
+
+   The picture/background is drawn in an SVG viewBox of 1672 x 940
+   with preserveAspectRatio="xMinYMin meet". Mirrored photo glass ends
+   near viewBox x=699. Anchoring via min(vw, dvh) follows that SVG's
+   true scale instead of tracking the right-side outfit panels.
+
+   The card overlaps the decorative frame by just a few pixels, not
+   the user's face or outfit. At narrower widths it switches to the
+   LEFT frame edge because the workspace occupies the space on right.
+   ================================================================ */
+.dm-mirror-page .dm-mirror-save-card {
+  position: absolute;
+  z-index: 7;
+  /* Frame around x=699 in the original SVG; leave room for the card. */
+  left: calc(min(43.5vw, 74dvh) + 7px);
+  right: auto;
+  top: clamp(275px, 37dvh, 360px);
+  bottom: auto;
+  width: 142px;
+  padding: 10px 9px 11px;
+  border: 2px solid #fffefd;
+  border-radius: 3px;
+  background: #fff9ef;
+  color: #4b2b33;
+  text-align: center;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 2px 4px 0 rgba(106,65,48,.25), 0 11px 25px rgba(65,35,24,.25);
+  transform: rotate(-6deg);
+  transform-origin: 10px 4px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+/* A subtle gold clip and pink masking tape make the note feel attached
+   to the right edge of the physical mirror, not floating in the air. */
+.dm-mirror-page .dm-mirror-save-card::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  left: -15px;
+  width: 24px;
+  height: 30px;
+  border: 3px solid #c58d42;
+  border-radius: 13px 13px 6px 6px;
+  transform: rotate(27deg);
+  box-shadow: 0 2px 2px rgba(59,38,30,.2);
+  pointer-events: none;
+}
+.dm-mirror-page .dm-mirror-polaroid-tape {
+  position: absolute;
+  z-index: 2;
+  top: -7px;
+  left: -15px;
+  width: 44px;
+  height: 15px;
+  transform: rotate(-28deg);
+  background: rgba(247,171,197,.88);
+  border: 1px solid rgba(255,240,234,.65);
+  box-shadow: 0 1px 2px rgba(59,38,30,.12);
+  pointer-events: none;
+}
+.dm-mirror-page .dm-mirror-save-card:hover,
+.dm-mirror-page .dm-mirror-save-card:focus-within {
+  transform: rotate(-3deg) translateY(-2px);
+  box-shadow: 3px 6px 0 rgba(106,65,48,.25), 0 12px 26px rgba(65,35,24,.27);
+}
+.dm-mirror-page .dm-mirror-polaroid-art {
+  position: relative;
+  height: 38px;
+  margin-bottom: 5px;
+  border-radius: 2px;
+  background: linear-gradient(145deg,#dce9dd,#c9e2e6 65%,#f7dcc5);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #a4557b;
+}
+.dm-mirror-page .dm-mirror-polaroid-art span {
+  font: 32px/.9 'Playfair Display',Georgia,serif;
+  transform: rotate(-11deg);
+}
+.dm-mirror-page .dm-mirror-polaroid-art i {
+  position: absolute;
+  top: 2px;
+  right: 11px;
+  font-size: 14px;
+  font-style: normal;
+  color: #e54b89;
+}
+.dm-mirror-page .dm-mirror-save-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b64b79;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .035em;
+}
+.dm-mirror-page .dm-mirror-save-card h2 {
+  margin: 4px 0 4px;
+  color: #4c2b33;
+  font: 800 15px/1.1 'Playfair Display',Georgia,serif;
+  letter-spacing: -.2px;
+}
+.dm-mirror-page .dm-mirror-save-card p {
+  margin: 0 0 8px;
+  color: #78564c;
+  font-size: 9px;
+  line-height: 1.23;
+  font-weight: 650;
+}
+.dm-mirror-page .dm-mirror-save-featured {
+  display: block;
+  width: 100%;
+  min-height: 35px;
+  padding: 7px 3px;
+  border: 1.5px solid #583a31;
+  border-radius: 4px;
+  background: #f8db66;
+  color: #3f2b27;
+  font-size: 11px!important;
+  font-weight: 900!important;
+  line-height: 1.1;
+  box-shadow: 1px 2px 0 #654037;
+  transition: background .2s ease, transform .2s ease;
+}
+.dm-mirror-page .dm-mirror-save-featured:not(:disabled):hover {
+  background: #ffe982;
+  transform: translateY(-1px);
+}
+.dm-mirror-page .dm-mirror-save-featured:disabled {
+  opacity: .75;
+  box-shadow: 1px 2px 0 rgba(79,48,40,.3);
+}
+.dm-mirror-page .dm-mirror-save-card.is-ready:not(.is-saved) {
+  outline: 2px solid rgba(234,109,153,.6);
+  outline-offset: 1px;
+}
+.dm-mirror-page .dm-mirror-save-card.is-saved .dm-mirror-save-featured {background: #f3bfce;}
+.dm-mirror-page .dm-mirror-looks-shortcut {
+  display: block;
+  margin: 5px auto 0;
+  padding: 3px 0 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #a13f6c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 9px!important;
+  font-weight: 850!important;
+}
+/* Medium screens have no safe gap to the right of the gold frame.
+   Hang the same Polaroid from its LEFT frame edge, outside the photo. */
+@media (max-width: 1499px) {
+  .dm-mirror-page .dm-mirror-save-card {
+    left: calc(min(17vw, 30dvh) - 125px);
+    top: clamp(190px, 33dvh, 300px);
+    width: 140px;
+    transform: rotate(6deg);
+    transform-origin: right top;
+  }
+  .dm-mirror-page .dm-mirror-save-card:hover,
+  .dm-mirror-page .dm-mirror-save-card:focus-within {
+    transform: rotate(3deg) translateY(-2px);
+  }
+  .dm-mirror-page .dm-mirror-save-card::before {
+    left: auto;
+    right: -15px;
+    transform: rotate(-27deg);
+  }
+  .dm-mirror-page .dm-mirror-polaroid-tape {
+    left: auto;
+    right: -16px;
+    transform: rotate(28deg);
+  }
+}
+@media (max-width: 900px) {
+  .dm-mirror-page .dm-mirror-save-card {
+    width: 118px;
+    left: calc(min(17vw, 30dvh) - 109px);
+    top: clamp(150px, 31dvh, 250px);
+    padding: 7px;
+  }
+  .dm-mirror-page .dm-mirror-polaroid-art {height: 30px;}
+  .dm-mirror-page .dm-mirror-polaroid-art span {font-size: 25px;}
+  .dm-mirror-page .dm-mirror-save-card h2 {font-size: 12px;}
+  .dm-mirror-page .dm-mirror-save-card p {font-size: 8px;}
+  .dm-mirror-page .dm-mirror-save-card-header {font-size: 7px;}
+  .dm-mirror-page .dm-mirror-save-featured {min-height: 33px; font-size: 9px!important;}
+  .dm-mirror-page .dm-mirror-looks-shortcut {font-size: 8px!important;}
+}
+@media (max-width: 650px) {
+  .dm-mirror-page .dm-mirror-save-card {
+    top: clamp(92px, 23dvh, 180px);
+    width: 90px;
+    left: max(4px, calc(min(17vw, 30dvh) - 86px));
+    padding: 5px;
+  }
+  .dm-mirror-page .dm-mirror-polaroid-art {height: 21px; margin-bottom: 3px;}
+  .dm-mirror-page .dm-mirror-polaroid-art span {font-size: 20px;}
+  .dm-mirror-page .dm-mirror-polaroid-art i {font-size: 10px;}
+  .dm-mirror-page .dm-mirror-save-card-header {display: none;}
+  .dm-mirror-page .dm-mirror-save-card h2 {font-size: 11px;}
+  .dm-mirror-page .dm-mirror-save-card p {display: none;}
+  .dm-mirror-page .dm-mirror-save-featured {font-size: 8px!important; min-height: 27px; padding: 4px 1px;}
+  .dm-mirror-page .dm-mirror-looks-shortcut {font-size: 8px!important; padding-top: 1px;}
+  .dm-mirror-page .dm-mirror-polaroid-tape {width: 30px; height: 11px;}
+  .dm-mirror-page .dm-mirror-save-card::before {width: 18px; height: 22px;}
+}
+@media (max-height: 650px) and (min-width: 901px) {
+  .dm-mirror-page .dm-mirror-save-card {top: 29dvh;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-mirror-page .dm-mirror-save-card,
+  .dm-mirror-page .dm-mirror-save-featured {transition: none!important;}
+}

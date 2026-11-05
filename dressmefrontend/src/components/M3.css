@@ -1,0 +1,119 @@
+/* Styles M3 (P2) — préfixe m3- : aucun impact sur les styles existants. Palette reprise de P5.css. */
+.m3-why{margin-top:10px;border:1px dashed #ee4b85;background:#fff6f0;color:#c53d73;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.m3-why:hover{background:#fde8ec}
+.m3-panel{margin-top:10px;background:#fff6f0;border:1px solid #f0dccb;border-radius:10px;padding:10px 12px;text-align:left}
+.m3-head{display:flex;align-items:center;gap:10px}
+.m3-head .dm-closet-eyebrow{flex:1;font-size:10px}
+.m3-lang{display:flex;border:1px solid #e7cdb9;border-radius:6px;overflow:hidden}
+.m3-lang button{border:0;background:#fffdf8;padding:2px 8px;font-size:10px;font-weight:800;color:#8d7166;cursor:pointer}
+.m3-lang button.on{background:#2c1d20;color:#fff}
+.m3-close{border:0;background:none;font-size:18px;line-height:1;color:#8d7166;cursor:pointer}
+.m3-score{display:flex;align-items:baseline;gap:8px;margin:8px 0 6px}
+.m3-score strong{font-family:'Playfair Display',serif;font-size:24px}
+.m3-score small{font-size:10px;color:#8d7166}
+.m3-band{padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;background:#efe3f5;color:#6a3f7c}
+.m3-band-high{background:#dff3e4;color:#22663a}
+.m3-band-medium{background:#fff1c9;color:#7a5a10}
+.m3-band-low{background:#fde1ea;color:#a3254f}
+.m3-facts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.m3-fact{font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;background:#f4e7dc;color:#6b4c40;cursor:help}
+.m3-fact b{font-weight:900}
+.m3-fact-model{outline:1.5px solid #2c1d20}
+.m3-ok b{color:#22863a}.m3-mid b{color:#b58105}.m3-ko b{color:#c62a55}.m3-unk{opacity:.6}
+.m3-panel .m3-text p{margin:3px 0;font-size:12.5px;line-height:1.45;color:#2c1d20}
+.m3-panel .m3-text .m3-lead{font-family:'Playfair Display',serif;font-style:italic;font-size:14px}
+.m3-text .m3-bullet{padding-left:14px;position:relative}
+.m3-text .m3-bullet::before{content:'•';position:absolute;left:3px;color:#ee4b85}
+.m3-panel .m3-foot{margin:8px 0 0;font-size:10px;line-height:1.4;color:#8d7166}
+/* My Wardrobe cleanup */
+.m3-cl-intro{text-align:center;margin:-6px 0 12px;font-size:13px;color:#8d7166}
+.m3-cl-levels{display:flex;justify-content:center;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.p5-modal .m3-cl-levels button{height:auto;line-height:1.3;border:1px solid #e7cdb9;background:#fffdf8;border-radius:16px;padding:5px 12px;font-size:12px;font-weight:800;color:#8d7166;cursor:pointer}
+.p5-modal .m3-cl-levels button.on{background:#2c1d20;border-color:#2c1d20;color:#fff}
+.m3-cl-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.m3-cl-summary div{background:#fff6f0;border:1px solid #f0dccb;border-radius:10px;padding:8px;text-align:center;display:flex;flex-direction:column}
+.m3-cl-summary strong{font-family:'Playfair Display',serif;font-size:24px}
+.p5-modal .m3-cl-summary small{line-height:1.3;font-size:11px;color:#8d7166}
+.m3-cl-h{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;margin:14px 0 8px}
+.m3-cl-pair{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:#fffdf8;border:1px solid #f0dccb;border-radius:10px;padding:10px;margin-bottom:8px}
+.m3-cl-pair.is-dup{border-color:#f3b4c4;background:#fff6f6}
+.m3-cl-photos{display:flex;align-items:center;gap:6px}
+.m3-cl-thumb{margin:0;width:88px;text-align:center}
+.m3-cl-thumb img,.m3-cl-thumb>span{width:88px;height:104px;object-fit:contain;background:#f6efe8;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.m3-cl-thumb figcaption{font-size:10px;color:#6b4c40;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m3-cl-eq{font-family:'Playfair Display',serif;font-size:24px;color:#ee4b85}
+.m3-cl-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.m3-cl-score{font-size:12px;color:#6b4c40}.m3-cl-score strong{font-family:'Playfair Display',serif;font-size:20px;color:#2c1d20}
+.p5-modal .m3-cl-meta small{font-size:11px;line-height:1.35;color:#8d7166}
+.p5-modal .m3-cl-meta .m3-cl-note{color:#9a6a10}
+.m3-cl-empty{text-align:center;padding:14px 0}.m3-cl-empty span{color:#ee4b85}
+@media(max-width:560px){.m3-cl-pair{grid-template-columns:1fr}.m3-cl-thumb,.m3-cl-thumb img,.m3-cl-thumb>span{width:72px}.m3-cl-thumb img,.m3-cl-thumb>span{height:86px}}
+/* Wardrobe gaps */
+.m3-gap{background:#fffdf8;border:1px solid #f0dccb;border-radius:10px;padding:10px;margin-bottom:10px}
+.m3-gap-head{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.p5-modal .m3-gap-why{font-size:13px;line-height:1.35;font-weight:700;color:#2c1d20}
+.m3-gap-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.m3-gap-product{display:flex;flex-direction:column;gap:3px;background:#fff6f0;border:1px solid #f0dccb;border-radius:8px;padding:6px;color:#2c1d20;text-decoration:none;min-width:0;transition:transform .2s,box-shadow .2s}
+.m3-gap-product:hover{transform:translateY(-2px);box-shadow:0 6px 14px #5c352d22}
+.m3-gap-product img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:#f6efe8}
+.m3-gap-compat{align-self:flex-start;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px;background:#dff3e4;color:#22663a}
+.p5-modal .m3-gap-product strong{font-size:12px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p5-modal .m3-gap-product small{font-size:10px;color:#8d7166;line-height:1.3}
+.p5-modal .m3-gap-product b{font-size:12px;color:#c53d73}
+@media(max-width:560px){.m3-gap-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Wardrobe gaps : test mode */
+.m3-test{margin:-4px 0 10px;text-align:center}
+.p5-modal .m3-test-toggle{border:0;background:none;font-size:12px;font-weight:800;color:#8d7166;cursor:pointer;padding:2px 6px;height:auto}
+.m3-test-body{border:1px dashed #e7cdb9;border-radius:10px;padding:8px 8px 0;margin-top:6px;background:#fffdf8}
+.p5-modal .m3-test-body small{display:block;font-size:11px;color:#8d7166;margin-bottom:6px}
+.p5-modal .m3-test-banner{text-align:center;font-size:12px;font-weight:700;color:#7a5a10;background:#fff1c9;border-radius:8px;padding:6px 10px;margin:0 0 12px}
+
+/* [DRESSME_SIMILARITY_XAI] Added component-scoped XAI controls; retained existing styles. */
+/* My Wardrobe cleanup : explication d'une paire */
+.p5-modal .m3-cl-why{margin-top:4px;padding:3px 10px;font-size:11px}
+.m3-cl-pair .m3-sim-why{grid-column:1/-1;margin-top:2px}
+.p5-modal .m3-lang button{height:auto;font-size:10px;padding:2px 8px;box-shadow:none;border-radius:0}
+/* Why? (similarité) : panneau structuré — une ligne par critère */
+.p5-modal .m3-section{margin:12px 0 6px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8d7166}
+.m3-decide{display:flex;flex-direction:column;gap:6px}
+.m3-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:center;
+  background:#fffdf8;border:1px solid #f0dccb;border-left:4px solid #d9c7b8;border-radius:8px;padding:8px 12px}
+.m3-row.m3-tone-ok{border-left-color:#3aa262}.m3-row.m3-tone-mid{border-left-color:#d9a21b}
+.m3-row.m3-tone-ko{border-left-color:#d6406c}.m3-row.m3-tone-unk{border-left-color:#c9b8ab}
+.m3-row-label{font-size:11.5px;font-weight:800;color:#6b4c40}
+.m3-row-main{min-width:0}
+.m3-row-value{font-family:'Playfair Display',serif;font-size:17px;color:#2c1d20;white-space:nowrap}
+.p5-modal .m3-row-cap{grid-column:2/4;font-size:11px;line-height:1.35;color:#6b4c40}
+.p5-modal .m3-row-warn{color:#9a6a10}
+.m3-gauge{position:relative;height:8px;border-radius:5px;background:#f1e4d8;margin:12px 0 2px}
+.m3-gauge-fill{position:absolute;inset:0 auto 0 0;border-radius:5px;background:#c9b8ab}
+.m3-tone-ok .m3-gauge-fill{background:#3aa262}.m3-tone-mid .m3-gauge-fill{background:#d9a21b}.m3-tone-ko .m3-gauge-fill{background:#d6406c}
+.m3-gauge-thr{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#2c1d20;border-radius:1px}
+.m3-gauge-thr em{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9px;font-weight:800;color:#2c1d20;white-space:nowrap}
+.m3-swatches{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.m3-vs{color:#b8a497;font-size:12px}
+.m3-swatch{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#2c1d20}
+.m3-swatch i{width:16px;height:16px;border-radius:50%;border:1px solid #0000002a;box-shadow:inset 0 0 0 2px #fff}
+.m3-swatch i.m3-swatch-none{background:repeating-linear-gradient(45deg,#eee 0 3px,#fff 3px 6px)}
+.m3-pair-tags{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}
+.m3-pair-tags b{background:#f4e7dc;border-radius:10px;padding:1px 9px;font-weight:700;color:#2c1d20}
+.m3-compared{display:flex;flex-direction:column;gap:8px;padding:2px 2px 0}
+.m3-mini{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:12px;align-items:start;padding:0 12px 0 16px}
+.m3-mini-title{font-size:11.5px;font-weight:800;color:#6b4c40;line-height:20px}
+.m3-mini-title em{display:block;font-style:normal;font-weight:600;font-size:10.5px;color:#8d7166;line-height:1.2}
+.p5-modal .m3-muted{font-size:11px;color:#a8958b;font-style:italic;line-height:20px}
+.m3-checks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#2c1d20;line-height:20px}
+.m3-checks li span{color:#6b4c40}
+.m3-checks li.ok b{color:#22863a}.m3-checks li.ko b{color:#c62a55}
+.m3-tags{display:flex;flex-wrap:wrap;gap:4px;padding-top:1px}
+.m3-tags span{font-size:11px;padding:1px 8px;border-radius:10px;border:1px dashed #e0cbbb;color:#8d7166}
+.m3-tags span.on{border-style:solid;border-color:#3aa262;background:#e6f5ea;color:#22663a;font-weight:700}
+@media(max-width:560px){
+  .m3-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label value" "main main"}
+  .m3-row-label{grid-area:label}.m3-row-value{grid-area:value}.m3-row-main{grid-area:main}
+  .p5-modal .m3-row-cap{grid-column:1/-1}
+  .m3-mini{grid-template-columns:1fr;row-gap:4px;padding:0 4px}
+  .m3-mini-title em{display:inline;margin-left:4px}
+}
+.m3-sim-why .m3-foot{margin-top:10px}.m3-sim-why .m3-text .m3-row-warn{font-size:11.5px;color:#9a6a10}
+

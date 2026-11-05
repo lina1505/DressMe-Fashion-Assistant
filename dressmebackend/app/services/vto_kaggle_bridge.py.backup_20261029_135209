@@ -1,0 +1,127 @@
+"""Authenticated Gradio client for the V3 notebook; no local FLUX weights.
+
+Never passes Gradio URL or passwords through HTTP request bodies / frontend.
+The Kaggle session/model stay in memory while the notebook is running.
+"""
+from __future__ import annotations
+
+import logging
+import threading
+from functools import lru_cache
+from pathlib import Path
+from urllib.parse import urlparse
+from PIL import Image,ImageOps
+from app.core import p1_config as conf
+
+log=logging.getLogger(__name__)
+GPU_LOCK = threading.Lock()  # Single uvicorn worker only; cross-process locks are NOT provided.
+
+class WorkerUnavailable(Exception):
+    pass
+
+class WorkerBusy(Exception):
+    pass
+
+
+def configured() -> bool:
+    return bool(conf.KAGGLE_URL and conf.GRADIO_USER and conf.GRADIO_PASSWORD)
+
+
+def _validate_url():
+    u=urlparse(conf.KAGGLE_URL)
+    # This URL is defined by the backend operator in .env, not by the end-user.
+    if u.scheme!='https' or not u.hostname or not (u.hostname.endswith('.gradio.live') or u.hostname=='gradio.live'):
+        raise WorkerUnavailable('Le worker doit utiliser une URL HTTPS *.gradio.live')
+    return conf.KAGGLE_URL
+
+
+@lru_cache(maxsize=1)
+def _client():
+    if not configured():
+        raise WorkerUnavailable('Worker Kaggle non configuré')
+    from gradio_client import Client
+    try:
+        cache=conf.VTO_ROOT/'_gradio_cache'
+        cache.mkdir(parents=True,exist_ok=True,mode=0o700)
+        return Client(_validate_url(), auth=(conf.GRADIO_USER,conf.GRADIO_PASSWORD),
+                      verbose=False, download_files=str(cache))
+    except Exception as e:
+        log.warning('Gradio handshake failed (%s)',type(e).__name__)
+        raise WorkerUnavailable('Worker Kaggle inaccessible') from None
+
+
+def connection_test() -> dict:
+    if not configured():
+        return {'configured':False,'connected':False,'reason':'Variables Kaggle manquantes'}
+    try:
+        client=_client()
+        # Gradio API metadata check, not GPU inference.
+        client.view_api(print_info=False)
+        return {'configured':True,'connected':True}
+    except Exception:
+        _client.cache_clear()  # Recover after restarting Gradio with same URL.
+        return {'configured':True,'connected':False,'reason':'Worker Kaggle indisponible'}
+
+
+def _safe_result(result):
+    if not isinstance(result,(list,tuple)) or len(result)!=2:
+        raise WorkerUnavailable('Sortie Gradio incompatible avec notebook V3')
+    path,meta=result
+    if isinstance(path,dict):
+        path=path.get('path')
+    if not isinstance(path,(str,Path)):
+        raise WorkerUnavailable('Chemin image retourné par Gradio invalide')
+    p=Path(path)
+    if not p.is_file() or p.stat().st_size>25*1024*1024:
+        raise WorkerUnavailable('Image Gradio absente ou trop volumineuse')
+    try:
+        with Image.open(p) as src:
+            if src.width*src.height>30_000_000:
+                raise WorkerUnavailable('Résolution du rendu excessive')
+            im=ImageOps.exif_transpose(src).convert('RGB').copy()
+        # Gradio's local downloaded output was already copied into memory.
+        # Do not leave an additional private photo in the client cache.
+        cache=(conf.VTO_ROOT/'_gradio_cache').resolve()
+        if p.resolve().is_relative_to(cache):
+            p.unlink(missing_ok=True)
+    except (OSError,ValueError,Image.DecompressionBombError):
+        raise WorkerUnavailable('Rendu Kaggle illisible') from None
+    # Only scalar technical metadata; never trust/save paths, URL or secrets from worker.
+    safe={k:v for k,v in (meta if isinstance(meta,dict) else {}).items()
+          if k in ('seconds','width','height','steps','seed','stage','kind','refs','oom_retry_512','is_uniform')
+          and isinstance(v,(bool,int,float,str))}
+    if safe.get('is_uniform') is True:
+        raise WorkerUnavailable('Rendu vide retourné par le worker')
+    return im,safe
+
+
+def _predict(endpoint: str,*args):
+    if not GPU_LOCK.acquire(blocking=False):
+        raise WorkerBusy('Une génération VTO est déjà en cours')
+    try:
+        try:
+            from gradio_client import handle_file
+            client=_client()
+            job=client.submit(*[handle_file(x) if isinstance(x,Path) else x for x in args],api_name=endpoint)
+            result=job.result(timeout=240)
+            return _safe_result(result)
+        except WorkerUnavailable:
+            raise
+        except TimeoutError:
+            _client.cache_clear()
+            raise WorkerUnavailable('Délai Kaggle dépassé') from None
+        except Exception as e:
+            log.warning('Gradio prediction failed endpoint=%s class=%s',endpoint,type(e).__name__)
+            _client.cache_clear()
+            raise WorkerUnavailable('Génération Kaggle indisponible; vérifie le notebook et son URL') from None
+    finally:
+        GPU_LOCK.release()
+
+
+def render_core(person:Path,upper:Path|None,lower:Path|None,onepiece:Path|None,
+                original_is_dress:bool,seed:int,long_edge:int):
+    return _predict('/render_core',person,upper,lower,onepiece,original_is_dress,seed,long_edge)
+
+
+def add_accessory(current_look:Path,reference:Path,kind:str,seed:int,long_edge:int):
+    return _predict('/add_accessory',current_look,reference,kind,seed,long_edge)

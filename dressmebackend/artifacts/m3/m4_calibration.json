@@ -1,0 +1,33 @@
+{
+ "compat_model_version": "m3-siamese-5206c23c3c+platt-e0874ea1",
+ "norm": {
+  "compat_agg": [
+   0.29190728633783636,
+   0.13419464993476812
+  ],
+  "personalization": [
+   0.2937369791666667,
+   0.12126682641209573
+  ],
+  "context": [
+   0.7241111932938857,
+   0.1163512462650403
+  ]
+ },
+ "min_pair": 0.0,
+ "min_pair_final": 0.0,
+ "min_pair_acc": 0.0,
+ "provenance": "scripts/calibrate_m4_m3.py le 2026-10-21 sur la garde-robe réelle (export p1_export, 23 pièces) : seuils = quantiles M3 alignés sur ceux du mock (0%, 0%, 0% de paires éliminées ; trop peu d'accessoires : quantile mesuré sur les paires de pièces) ; NORM = calibrate_norm du notebook P5 (graine 42, 30 tenues × 7 contextes). Une seule garde-robe : à recalculer sur plusieurs utilisateurs (pilote).",
+ "details": {
+  "n_core_pairs": 193,
+  "rank_correlation_with_mock": 0.3704012205544575,
+  "m3_pair_quantiles": {
+   "0.1": 0.04307233379833492,
+   "0.25": 0.13995276327394743,
+   "0.5": 0.3153517426982789,
+   "0.75": 0.5471774172099115,
+   "0.9": 0.6700498590297858
+  },
+  "backbone": "Marqo/marqo-fashionSigLIP@c56244cc94f92419e8369fa71efdaf403b124ce8"
+ }
+}

@@ -1,0 +1,317 @@
+/* New backend-connected layers, keeping the original DressMe hanger/Polaroid art direction. */
+.dm-closet .dm-add-hero{flex:0 0 auto;border:2px solid #fff4d0;border-radius:13px;padding:13px 18px;font-size:13px;font-weight:900;color:#372122;background:#f6d961;box-shadow:3px 4px 0 #8a563d,0 5px 14px #593b2c30;transform:rotate(-2deg);white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.dm-closet .dm-add-hero:hover{transform:rotate(0) translateY(-3px);box-shadow:4px 6px 0 #8a563d}
+.dm-add-hero span{color:#ef4e87}
+.dm-closet .dm-closet-intro{flex-wrap:wrap;row-gap:8px}
+.dm-closet .dm-closet-intro .dm-closet-toolbar{min-width:min(510px,100%)}
+.dm-closet .dm-closet-categories{flex-wrap:wrap;gap:5px}
+.dm-closet .dm-closet-categories button{white-space:nowrap}
+.dm-closet .dm-modal-overlay{z-index:200;overflow-y:auto;padding:25px 12px;align-items:flex-start;display:flex;justify-content:center}
+.dm-closet .dm-flow-modal{position:relative;width:min(630px,96vw);max-width:100%;height:auto;max-height:none;margin:auto;overflow:visible;background:#fff6e9;border:5px solid #fff;border-radius:19px;box-shadow:6px 9px 0 #8a5d4a,0 20px 90px #2a101c70;padding:clamp(25px,3.5vw,45px);color:#382627}
+.dm-closet .dm-flow-modal h2{font-family:'Playfair Display',serif;font-size:clamp(25px,3vw,41px);line-height:1.1;margin:8px 0 15px;color:#30201f}
+.dm-closet .dm-flow-modal button{cursor:pointer}
+.dm-uploader-body{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+.dm-flow-tip{font-size:13px;line-height:1.65;color:#75564a;margin:4px 0 14px!important}
+.dm-kind-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0 7px}
+.dm-kind-options button{display:flex;flex-direction:column;align-items:center;gap:9px;padding:29px 10px;background:#fffdf7;border:2px dashed #dfbca9;border-radius:12px;box-shadow:3px 4px 0 #edc1ce;transform:rotate(-1deg);transition:.2s}
+.dm-kind-options button:nth-child(2){background:#fff7d2;box-shadow:3px 4px 0 #e1b98a;transform:rotate(1deg)}
+.dm-kind-options button:hover{transform:translateY(-4px) rotate(0);border-color:#ed5084}
+.dm-kind-options button>span{font-size:42px;color:#df5990}.dm-kind-options button strong{font-size:20px;font-family:'Playfair Display',serif}.dm-kind-options button small{color:#8e7165;font-size:11px;text-align:center}
+.dm-crop-frame{position:relative;width:min(100%,370px);height:380px;margin:3px auto 8px;background:#e8d5c5;overflow:hidden;border:8px solid #fff;box-shadow:3px 5px 0 #c79e88;touch-action:none;cursor:grab;user-select:none}
+.dm-crop-frame:active{cursor:grabbing}.dm-crop-frame>img{position:absolute;max-width:none!important;max-height:none!important;object-fit:fill;pointer-events:none;user-select:none}
+.dm-crop-frame:after{content:'DRAG TO FRAME YOUR ITEM';position:absolute;left:0;right:0;bottom:0;background:#25171572;color:#fffaf1;text-align:center;font-size:10px;letter-spacing:.13em;padding:8px}
+.dm-crop-corner{position:absolute;width:23px;height:23px;border:3px solid #fff;pointer-events:none;z-index:2}.dm-crop-corner.tl{top:10px;left:10px;border-right:0;border-bottom:0}.dm-crop-corner.tr{top:10px;right:10px;border-left:0;border-bottom:0}.dm-crop-corner.bl{bottom:10px;left:10px;border-right:0;border-top:0}.dm-crop-corner.br{bottom:10px;right:10px;border-left:0;border-top:0}
+.dm-crop-zoom{display:flex;align-items:center;gap:15px;font-weight:800;letter-spacing:.07em;font-size:11px;padding:5px 4px}.dm-crop-zoom input{flex:1;accent-color:#ee4b85}.dm-crop-zoom span{min-width:45px;text-align:right}
+.dm-flow-buttons{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:11px}.dm-closet .dm-flow-buttons button{border:1px solid #d6aea4;border-radius:9px;background:#fffaf4;padding:13px 16px;font-weight:800;color:#5d3a36;font-size:12px}.dm-closet .dm-flow-buttons button.dm-flow-primary{background:#f4d75c;color:#372328;border:1px solid #8a583f;box-shadow:3px 4px 0 #8f5d4a}.dm-closet .dm-flow-buttons button:disabled{opacity:.65;cursor:wait}
+.dm-flow-preview{width:min(100%,380px);margin:8px auto}.dm-flow-checker{background-color:#fff;background-image:linear-gradient(45deg,#ebdde1 25%,transparent 25%,transparent 75%,#ebdde1 75%),linear-gradient(45deg,#ebdde1 25%,transparent 25%,transparent 75%,#ebdde1 75%);background-position:0 0,12px 12px;background-size:24px 24px;height:315px;display:flex;align-items:center;justify-content:center;border:7px solid #fff;box-shadow:2px 4px 0 #cda8a6}.dm-flow-checker img{display:block;width:100%;height:100%;object-fit:contain}.dm-preview-note{text-align:center;font-size:12px;color:#805354;background:#ffe8e8;padding:9px;margin-top:9px;border-radius:8px}
+.dm-flow-mini-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.dm-flow-mini-tags span{background:#f6df9f;border-radius:20px;font-size:11px;padding:5px 11px}
+.dm-flow-error{margin:10px 0 0!important;padding:10px 12px;background:#ffe0e2;border:1px solid #d88591;color:#7e253f;border-radius:9px;font-size:12px}
+.dm-detail-card .dm-closet-modal-photo{display:flex;align-items:center;justify-content:center;height:220px;background:#fbecde;max-width:280px;margin:0 auto 13px}.dm-detail-card .dm-closet-modal-photo img{width:100%;height:100%;object-fit:contain}
+.dm-detail-card h2 span{color:#e74b82}.dm-detail-caption{font-size:12px;color:#806052}.dm-detail-tags{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}.dm-detail-tags>div{background:#ffefcb;min-width:90px;padding:7px 13px;border-radius:7px;display:flex;flex-direction:column;gap:2px}.dm-detail-tags small{font-size:9px;color:#906858;text-transform:uppercase;letter-spacing:.06em}.dm-detail-tags strong{font-size:13px}
+.dm-detail-card .dm-closet-modal-buttons{display:flex;gap:8px;flex-wrap:wrap}.dm-detail-card .dm-closet-modal-buttons button{padding:10px 12px;border-radius:8px;border:1px solid #e9b9b1;background:#fff9ec;color:#604039;font-weight:750}.dm-detail-card .dm-closet-modal-buttons button:first-child{background:#f5d75e;border-color:#bb8753}
+.dm-image-missing{display:grid;place-items:center;background:#ffe9d2;width:100%;height:100%;font-size:12px;color:#765d51}.dm-closet-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;background:#fff6e3;padding:10px 20px;border-radius:14px;font-weight:800;font-size:12px;box-shadow:2px 3px 0 #a97d60}.dm-closet-toast.error{background:#ffe1ea}.dm-closet-toast button{margin-left:10px}
+@media(max-width:1400px) and (min-width:761px){.dm-closet .dm-closet-intro{top:90px}.dm-closet .dm-add-hero{padding:9px 11px;font-size:11px}.dm-closet .dm-closet-intro .dm-closet-toolbar{min-width:350px}}
+@media(max-width:760px){.dm-closet .dm-closet-intro{align-items:center}.dm-closet .dm-add-hero{align-self:center}.dm-closet .dm-flow-modal{padding:25px 17px}.dm-kind-options{gap:9px}.dm-kind-options button{padding:18px 5px}.dm-crop-frame{height:310px}.dm-flow-buttons{flex-wrap:wrap}.dm-closet .dm-flow-buttons button{flex:1}}
+
+/* Guardrails: clear upload decisions, not model-confidence theatre. */
+.dm-closet .dm-one-item-confirm{display:flex;align-items:flex-start;gap:12px;margin:12px 2px;padding:14px 16px;background:#fff1d4;border:1px solid #cfa47d;border-radius:10px;color:#654235;font-size:12px;line-height:1.6;cursor:pointer}
+.dm-one-item-confirm input{margin-top:3px;accent-color:#d95286;flex:none;width:17px;height:17px}
+.dm-review-guidance{background:#fff2df;border:1px solid #efcfac;border-radius:8px;padding:10px}
+.dm-flow-alert{margin-top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.dm-closet .dm-flow-alert .dm-flow-error{margin:0!important}
+.dm-closet .dm-switch-kind{padding:11px 15px;border-radius:9px;background:#f6d861;border:1px solid #9b7253;color:#402926;font-weight:800;box-shadow:2px 3px 0 #8a5d4a}
+
+/* UX update: upload button lives with the hanger, not the distant heading. */
+.dm-closet .dm-rack-add-toolbar {position:absolute;right:12px;top:-69px;z-index:15;pointer-events:auto}
+.dm-closet .dm-rack-add-toolbar .dm-add-hero {padding:12px 19px;font-size:13px;transform:rotate(-2deg);box-shadow:3px 4px 0 #8a563d,0 8px 20px #37211c36}
+.dm-closet .dm-rack-add-toolbar .dm-add-hero:hover {transform:rotate(0deg) translateY(-3px)}
+.dm-kind-options {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dm-kind-options button {padding:21px 7px;gap:8px;min-width:0}
+.dm-kind-options button:nth-child(3){background:#ffeff3;box-shadow:3px 4px 0 #e6b4bf;transform:rotate(-.5deg)}
+.dm-kind-options button strong{font-size:clamp(14px,1.5vw,18px)}
+.dm-kind-options button small{font-size:10px;line-height:1.4}
+.dm-preview-note {background:#fff2d8;color:#715245}
+.dm-preview-hint{text-align:center;margin:8px 0!important}
+@media(min-width:761px) and (max-width:1100px){.dm-closet .dm-rack-add-toolbar{top:-58px;right:0}.dm-closet .dm-rack-add-toolbar .dm-add-hero{padding:9px 12px;font-size:11px}}
+@media(max-width:760px){.dm-closet .dm-rack-add-toolbar{position:relative;top:auto;right:auto;margin:-26px 0 30px;display:flex;justify-content:flex-end}.dm-kind-options {gap:7px}.dm-kind-options button{padding:15px 5px}.dm-kind-options button>span{font-size:30px}.dm-kind-options button strong{font-size:14px}.dm-kind-options button small{font-size:9px}}
+
+/* Compact, unobtrusive category uncertainty & photo-source controls */
+.dm-closet .dm-compact-preview .dm-flow-preview{margin:6px auto 4px}
+.dm-closet .dm-compact-preview .dm-flow-checker{height:min(290px,42vh)}
+.dm-closet .dm-compact-preview .dm-flow-tip{margin:3px 0 7px!important}
+.dm-closet .dm-preview-note{padding:7px 10px;margin-top:5px;font-size:11px;line-height:1.4;background:#fff0df}
+.dm-closet .dm-subtle-link{display:block;margin:5px auto 3px;border:0;background:transparent;color:#9b546b;font-size:11px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:3px 6px}
+.dm-closet .dm-subtle-link:hover{color:#d34d81}
+.dm-closet .dm-original-link{margin:-7px auto 13px}
+.dm-closet .dm-tie-picker{border:1px solid #e8c9b9;border-radius:11px;padding:9px 10px;background:rgba(255,244,226,.62);margin:7px auto 10px;max-width:395px}
+.dm-closet .dm-tie-caption{font-size:11px;display:block;color:#79514c;font-weight:650;margin-bottom:7px;text-align:center}
+.dm-closet .dm-tie-options{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dm-closet .dm-tie-options button{border:1px solid #dcb5a9;background:#fff9ed;color:#62483e;border-radius:18px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.dm-closet .dm-tie-options button.chosen{background:#f7dba0;border-color:#b98b56;box-shadow:inset 0 0 0 1px #d9af6c}
+.dm-closet .dm-tie-options button:disabled{opacity:.6}
+.dm-closet .dm-tiny-info{display:block;margin-top:5px;font-size:10px;color:#825f56}
+.dm-closet .dm-compact-preview .dm-flow-mini-tags{margin:7px auto}
+@media(max-width:720px){.dm-closet .dm-compact-preview .dm-flow-checker{height:240px}.dm-closet .dm-tie-picker{padding:8px 6px}}
+
+
+/* ============================================================
+   DressMe Closet v6 — miniature wardrobe in the heading row.
+   The cabinet is ABOVE the physical hanger; no overlay on cards.
+   Only the category strip scrolls. Add button stays accessible.
+   ============================================================ */
+@media (min-width: 761px) {
+  .dm-closet .dm-closet-intro {
+    position: absolute;
+    top: clamp(92px, 12.4vh, 116px);
+    left: clamp(465px, 30.7vw, 540px);
+    right: clamp(24px, 3vw, 52px);
+    width: auto;
+    z-index: 20;
+    display: block;
+    text-align: left;
+    pointer-events: none;
+  }
+}
+.dm-closet .dm-closet-topline {
+  display: grid;
+  grid-template-columns: minmax(210px, 265px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(15px, 1.8vw, 32px);
+  width: 100%;
+  min-width: 0;
+}
+.dm-closet .dm-closet-heading-group {
+  min-width: 0;
+  text-align: left;
+  pointer-events: none;
+}
+.dm-closet .dm-closet-heading-group h1 {
+  font-size: clamp(39px, 3.45vw, 56px);
+  line-height: 1.02;
+}
+.dm-closet .dm-closet-heading-group p {
+  margin: 4px 0 0;
+}
+.dm-closet .dm-closet-mini-wardrobe {
+  --cabinet-border: rgba(116, 74, 52, .42);
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  width: 100%;
+  height: 68px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid rgba(255, 252, 244, .69);
+  border-top: 4px solid rgba(221, 179, 131, .67);
+  border-bottom: 4px solid rgba(150, 99, 65, .60);
+  border-radius: 11px 11px 8px 8px;
+  background: linear-gradient(180deg, rgba(255, 248, 232, .56) 0%, rgba(255, 237, 211, .30) 100%);
+  box-shadow: 0 7px 13px rgba(70, 40, 24, .13), inset 0 1px 0 rgba(255, 255, 255, .70), inset 0 -1px 0 rgba(114, 73, 43, .12);
+  backdrop-filter: blur(6px) saturate(1.12);
+  -webkit-backdrop-filter: blur(6px) saturate(1.12);
+  pointer-events: auto;
+  isolation: isolate;
+}
+/* Thin cabinet rail: distinct from the large metal hanger below */
+.dm-closet .dm-closet-mini-wardrobe::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  right: 6px;
+  height: 1px;
+  background: rgba(255, 255, 255, .78);
+  pointer-events: none;
+}
+.dm-closet .dm-closet-mini-counter {
+  display: flex;
+  flex: 0 0 70px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1px;
+  border-right: 1px solid var(--cabinet-border);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, .36);
+  background: rgba(248, 228, 194, .20);
+  color: #53332b;
+  border-radius: 6px 0 0 3px;
+  pointer-events: none;
+}
+.dm-closet .dm-closet-mini-counter strong {
+  font: 800 23px/1 'Playfair Display', serif;
+  color: #b9326f;
+}
+.dm-closet .dm-closet-mini-counter span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .87;
+}
+.dm-closet .dm-closet-mini-cabinet {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--cabinet-border);
+  background: rgba(255, 251, 243, .08);
+}
+.dm-closet .dm-closet-mini-wardrobe .dm-closet-categories {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 9px 9px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(158, 108, 82, .36) transparent;
+  overscroll-behavior-x: contain;
+  pointer-events: auto;
+}
+.dm-closet .dm-closet-mini-wardrobe .dm-closet-categories::-webkit-scrollbar {height: 3px;}
+.dm-closet .dm-closet-mini-wardrobe .dm-closet-categories::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  background: rgba(158, 108, 82, .32);
+}
+.dm-closet .dm-closet-mini-wardrobe .dm-closet-categories button,
+.dm-closet .dm-closet-mini-wardrobe .dm-closet-categories button:nth-child(2n) {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  min-height: 31px;
+  padding: 7px 8px;
+  border: 1px solid rgba(170, 118, 85, .39);
+  border-radius: 5px;
+  background: rgba(255, 250, 238, .45);
+  color: #4f342e;
+  box-shadow: none;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  transform: none;
+  transition: background .17s, border-color .17s, transform .17s;
+}
+.dm-closet .dm-closet-mini-wardrobe .dm-closet-categories button span {font-size: 12px;}
+.dm-closet .dm-closet-mini-wardrobe .dm-closet-categories button.active,
+.dm-closet .dm-closet-mini-wardrobe .dm-closet-categories button.active:nth-child(2n) {
+  border-color: rgba(203, 75, 120, .56);
+  background: rgba(246, 157, 188, .90);
+  color: #62243c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .37);
+  transform: none;
+}
+.dm-closet .dm-closet-mini-wardrobe .dm-closet-categories button:hover {transform: translateY(-1px);background: rgba(255, 247, 226, .9);}
+.dm-closet .dm-closet-mini-wardrobe .dm-closet-categories button.active:hover {background: rgba(246, 157, 188, .9);}
+.dm-closet .dm-closet-mini-wardrobe .dm-closet-categories button:focus-visible,
+.dm-closet .dm-mini-add:focus-visible {outline: 2px solid #b92f74;outline-offset: 3px;}
+.dm-closet .dm-mini-add {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  margin: 6px 8px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  border-width: 1px;
+  font-size: 10.5px;
+  font-weight: 900;
+  box-shadow: 2px 3px 0 rgba(120, 70, 50, .75);
+  transform: none;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.dm-closet .dm-mini-add:hover {transform: translateY(-2px);}
+.dm-closet .dm-rack-add-toolbar {display:none;}
+@media (min-width: 761px) and (max-width: 1190px) {
+  .dm-closet .dm-closet-intro {left: clamp(260px, 30vw, 360px);right: 18px;top: 94px;}
+  .dm-closet .dm-closet-topline {grid-template-columns: minmax(160px, 195px) minmax(0,1fr);gap:12px;}
+  .dm-closet .dm-closet-heading-group h1 {font-size: clamp(35px, 3.45vw, 42px);}
+  .dm-closet .dm-closet-mini-wardrobe {height: 61px;}
+  .dm-closet .dm-closet-mini-counter {flex-basis: 50px;}
+  .dm-closet .dm-closet-mini-counter strong {font-size: 19px;}
+  .dm-closet .dm-closet-mini-counter span {font-size: 8px;}
+  .dm-closet .dm-mini-add {font-size: 9px;padding: 9px 8px;margin: 5px;min-height: 35px;}
+}
+@media (max-width: 760px) {
+  .dm-closet .dm-closet-intro {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    display: block;
+    z-index: 15;
+    margin: 0;
+    pointer-events: auto;
+  }
+  .dm-closet .dm-closet-topline {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .dm-closet .dm-closet-heading-group {text-align: left;}
+  .dm-closet .dm-closet-heading-group h1 {font-size: clamp(42px, 10vw, 55px);}
+  .dm-closet .dm-closet-mini-wardrobe {height: 64px;}
+  .dm-closet .dm-closet-mini-counter {flex-basis: 47px;}
+  .dm-closet .dm-closet-mini-counter strong {font-size: 18px;}
+  .dm-closet .dm-closet-mini-counter span {font-size: 7px;}
+  .dm-closet .dm-mini-add {font-size: 9px;min-height: 37px;margin: 5px;padding: 8px;}
+  .dm-closet .dm-closet-mini-wardrobe .dm-closet-categories {padding: 7px 6px;}
+  .dm-closet .dm-closet-mini-wardrobe .dm-closet-categories button {font-size: 9px;padding: 6px 7px;}
+}
+
+/* Magic hand-off to My Mirror: 0.5s soft sparkle, then a seamless arrival curtain. */
+.dm-closet .dm-closet-mirror-exit{position:fixed;inset:0;z-index:1000;pointer-events:all;
+ display:grid;place-items:center;overflow:hidden;opacity:0;
+ background:radial-gradient(ellipse at 32% 51%,#fffbe6 0%,#fff0d9 43%,#f1c7ab 100%);
+ animation:dm-closet-mirror-doorway .53s cubic-bezier(.22,.68,.31,1) forwards}
+.dm-closet-mirror-exit-ray{position:absolute;inset:-60%;
+ background:conic-gradient(from 90deg at 35% 52%,transparent 0deg,#fffde99a 30deg,transparent 88deg,#ffe1ac8a 136deg,transparent 200deg);
+ animation:dm-closet-ray-turn .65s ease-out both}
+.dm-closet-mirror-exit-star{position:absolute;color:#fff9cb;text-shadow:0 0 18px #e7ac58;
+ animation:dm-closet-star-fly .55s ease-in forwards}
+.dm-closet-mirror-exit-star.star-a{left:28%;top:32%;font-size:34px}
+.dm-closet-mirror-exit-star.star-b{left:57%;top:45%;font-size:23px;animation-delay:.05s}
+.dm-closet-mirror-exit-star.star-c{left:42%;top:70%;font-size:28px;animation-delay:.09s}
+.dm-closet-mirror-exit-label{z-index:1;color:#845242;font:italic 600 clamp(12px,1.2vw,18px) 'Playfair Display',Georgia,serif;
+ letter-spacing:.11em;text-shadow:0 1px 8px #fff9e8;animation:dm-closet-letter-appear .52s ease-out both}
+@keyframes dm-closet-mirror-doorway{0%{opacity:0}35%{opacity:.68}85%,100%{opacity:1}}
+@keyframes dm-closet-ray-turn{0%{transform:rotate(-9deg) scale(.88)}100%{transform:rotate(15deg) scale(1.1)}}
+@keyframes dm-closet-star-fly{0%{opacity:0;transform:translateY(10px) scale(.65)}50%{opacity:.9}100%{opacity:.65;transform:translateY(-7px) scale(1.04)}}
+@keyframes dm-closet-letter-appear{0%{opacity:0;transform:translateY(14px)}45%,100%{opacity:.8;transform:none}}
+@media(prefers-reduced-motion:reduce){.dm-closet .dm-closet-mirror-exit{display:none!important}}

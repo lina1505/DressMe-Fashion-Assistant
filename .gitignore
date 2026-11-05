@@ -1,0 +1,35 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Node.js / React / Vite
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Build files
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+# Large model weights — keep locally, don't push to GitHub
+dressmebackend/artifacts/models/moda-ner-v-crop/model.safetensors

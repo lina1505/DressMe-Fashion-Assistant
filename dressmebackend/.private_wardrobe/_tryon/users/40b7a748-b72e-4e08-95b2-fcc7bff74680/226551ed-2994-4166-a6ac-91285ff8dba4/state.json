@@ -1,0 +1,50 @@
+{
+  "session_id": "226551ed-2994-4166-a6ac-91285ff8dba4",
+  "user_id": "40b7a748-b72e-4e08-95b2-fcc7bff74680",
+  "created_at": "2026-10-29T19:30:57.096442+00:00",
+  "original_is_dress": false,
+  "core": {
+    "upper": "917a114f-827e-4d14-a01e-88fcfe295d30",
+    "lower": "888a6e1b-e1b3-4b7d-9fbb-b5391311c625",
+    "onepiece": null
+  },
+  "steps": [
+    {
+      "image_id": "4c75831e-5b50-48ec-b9d9-91da1af56bfa",
+      "stage": "core",
+      "core": {
+        "upper": "917a114f-827e-4d14-a01e-88fcfe295d30",
+        "lower": "888a6e1b-e1b3-4b7d-9fbb-b5391311c625",
+        "onepiece": null
+      },
+      "meta": {
+        "seconds": 27.0,
+        "width": 352,
+        "height": 592,
+        "refs": 3,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "core"
+      }
+    },
+    {
+      "image_id": "c07cc70c-2a2e-48a7-a459-c49b4d943389",
+      "stage": "accessory",
+      "kind": "belt",
+      "item_id": "a1ba0a38-eb0c-483e-a7f2-d9aed32bd8e3",
+      "meta": {
+        "seconds": 23.82,
+        "width": 352,
+        "height": 592,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "belt"
+      }
+    }
+  ],
+  "updated_at": "2026-10-29T19:32:30.942912+00:00"
+}

@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&display=swap');
+
+/* DRESSME · MY LOOKS — one-screen edition.
+   Only the My Looks screen is styled. Photos, favorites and wears use real data. */
+@media (min-width: 821px) {
+  html:has(.dm-rw-page), body:has(.dm-rw-page), #root:has(.dm-rw-page) { height: 100%; overflow: hidden; }
+}
+.dm-rw-page {
+  --rw-ink:#55362e; --rw-soft:#8f6856; --rw-rose:#e65c98;
+  --rw-yellow:#ffdb74; --rw-paper:#fff9f0;
+  position:relative; isolation:isolate; width:100%; height:100dvh; overflow:hidden;
+  display:flex; flex-direction:column; background:#c99469; color:var(--rw-ink);
+  font-family:'DM Sans',Arial,sans-serif; text-align:left; color-scheme:light;
+}
+.dm-rw-page *, .dm-rw-page *::before, .dm-rw-page *::after { box-sizing:border-box; }
+.dm-rw-page button { font-family:inherit; cursor:pointer; }
+.dm-rw-page button:disabled { cursor:not-allowed; opacity:.5; }
+.dm-rw-page button:focus-visible, .dm-rw-page input:focus-visible { outline:3px solid #e45291; outline-offset:2px; }
+.dm-rw-page h1,.dm-rw-page h2,.dm-rw-page h3,.dm-rw-page p {color:inherit;}
+.dm-rw-sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* The actual clean DressMe image: never blurred, faded, tinted or masked. */
+.dm-rw-room { position:absolute;inset:0;z-index:-3; background-image:var(--dm-rw-room);background-position:center center;background-size:cover;background-repeat:no-repeat;pointer-events:none; }
+.dm-rw-scene-lights {position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
+.dm-rw-scene-lights i {position:absolute;display:block;width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,250,209,.38),rgba(255,239,188,.09) 42%,transparent 68%);
+  filter:blur(11px);animation:dm-rw-ambient 10s ease-in-out infinite;mix-blend-mode:screen;}
+.dm-rw-scene-lights i:nth-child(1){top:19%;left:33%;animation-delay:-3s}
+.dm-rw-scene-lights i:nth-child(2){top:54%;left:64%;animation-delay:-7s;width:95px;height:95px}
+.dm-rw-scene-lights i:nth-child(3){top:78%;left:43%;animation-delay:-1s;width:65px;height:65px}
+@keyframes dm-rw-ambient {0%,100%{opacity:.12;transform:translate(-15px,0) scale(.8)}50%{opacity:.5;transform:translate(25px,-14px) scale(1.24)}}
+
+/* Floating navbar identical in hierarchy to the other DressMe screens. */
+.dm-rw-navbar {position:relative;z-index:30;flex:0 0 47px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  width:calc(100% - 100px);max-width:1640px;margin:8px auto 0;padding:4px 18px;
+  border:1px solid rgba(255,247,230,.62);border-radius:19px;background:rgba(255,246,230,.64);
+  box-shadow:0 5px 18px rgba(76,44,28,.11);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.dm-rw-logo {position:relative;justify-self:start;border:0;background:none;padding:0;font:800 27px/1 'Playfair Display',Georgia,serif!important;letter-spacing:-1.2px;color:#4d2d2e}
+.dm-rw-logo span {color:#e85b93}.dm-rw-logo sup{position:relative;top:-8px;color:#dfac49;font:700 12px 'DM Sans',sans-serif}
+.dm-rw-nav-links {display:flex;align-items:center;gap:2px;padding:2px;border:1px solid #eec5abbe;border-radius:28px;background:#fff9f08c;white-space:nowrap;}
+.dm-rw-nav-links button {border:0;background:transparent;border-radius:23px;padding:6px 15px;font-size:11px;font-weight:800;color:#7a544b}
+.dm-rw-nav-links button.dm-rw-nav-active {background:#ef9dc0;color:#64384c;box-shadow:0 1px 6px #b96d873b}
+.dm-rw-user-zone{position:relative;justify-self:end;z-index:35}
+.dm-rw-user-button {display:flex;align-items:center;gap:7px;min-height:31px;padding:3px 9px 3px 3px;border:1px solid #e5bea5;border-radius:28px;background:#fff8eff4;color:#684539;font-size:11px;font-weight:800}
+.dm-rw-avatar {display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f7d588;color:#70442b;font:700 14px 'Playfair Display',serif}
+.dm-rw-account-dropdown {position:absolute;top:calc(100% + 9px);right:0;display:flex;flex-direction:column;min-width:175px;padding:7px;border:1px solid #ecc9b0;border-radius:12px;background:#fffbf2;box-shadow:0 14px 30px #52362c55}
+.dm-rw-account-dropdown button {display:flex;gap:9px;align-items:center;text-align:left;padding:11px 12px;border:0;border-radius:8px;background:none;color:#704a3d;font-size:12px;font-weight:750}
+.dm-rw-account-dropdown button:hover {background:#fce8eb}
+
+/* Grid allocates a permanent panel for the breakdown, including before click. */
+.dm-rw-content {position:relative;z-index:2;flex:1;min-height:0;width:100%;max-width:1500px;margin:0 auto;
+  padding:6px clamp(27px,4vw,70px) 8px;display:grid;
+  grid-template-rows:116px 30px minmax(230px,1fr) 17px minmax(165px,173px);
+  row-gap:4px;overflow:hidden;}
+.dm-rw-intro-row {position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,540px) minmax(0,1fr);align-items:center;gap:12px;min-height:0;padding:1px 10px 0}
+.dm-rw-intro {grid-column:2;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto auto;justify-items:center;align-content:center;min-width:0;text-align:center;}
+.dm-rw-eyebrow {grid-column:1/-1;letter-spacing:.18em;font-size:9px;font-weight:800;color:#a33f66;text-shadow:0 1px #fff7de}
+.dm-rw-intro h1 {grid-column:1/-1;white-space:nowrap;font:800 clamp(43px,3.55vw,56px)/.94 'Playfair Display',Georgia,serif;letter-spacing:-2.8px;margin:0 0 1px;color:#5a342e;text-shadow:0 2px 9px #ffe5cc8c}
+.dm-rw-intro h1 em {font-style:italic;color:#df4f8d}.dm-rw-title-heart {font:400 .52em 'DM Sans',sans-serif;color:#b85083;display:inline-block;margin-left:6px;vertical-align:top;transform:rotate(11deg)}
+.dm-rw-intro p {grid-column:1;font-size:10px;line-height:1.2;color:#69483f;font-weight:750;text-shadow:0 1px #ffe7ca}
+.dm-rw-create {grid-column:1;justify-self:center;margin-top:5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+  background:var(--rw-yellow);border:1px solid #c68c45;border-radius:9px;padding:6px 13px;font-size:10px;font-weight:850;color:#59392d;box-shadow:2px 3px 0 #9d683f82;transition:transform .15s,box-shadow .15s}
+.dm-rw-create:hover {transform:translateY(-2px);box-shadow:2px 5px 0 #9d683f82}
+.dm-rw-stats {grid-column:3;justify-self:end;display:flex;align-items:center;justify-content:end;gap:8px;padding:0 1px}
+.dm-rw-stat {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:86px;height:77px;
+  background:#fff8efee;border:1px solid #f4c7af;border-radius:12px;box-shadow:0 9px 22px #94634638;transform:rotate(-4deg)}
+.dm-rw-stat:nth-child(2){background:#ffe0ec;transform:rotate(3deg)}.dm-rw-stat:nth-child(3){transform:rotate(-2deg)}
+ .dm-rw-stat strong {font:800 25px/.95 'Playfair Display',Georgia,serif;color:#643b32}
+.dm-rw-stat small {font-size:9px;font-weight:800;color:#8d645a}.dm-rw-stat-doodle{position:absolute;top:8px;right:10px;color:#e7578a;font-size:16px}
+
+/* Filters live in the left column of the heading row: no panel, no negative offsets. */
+.dm-rw-filters {display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 8px;min-height:0}
+.dm-rw-filter-buttons {grid-column:1;grid-row:1;align-self:start;justify-self:start;z-index:5;
+  display:flex;flex-wrap:nowrap;align-items:center;gap:7px;min-width:0;margin-top:18px;padding:0;
+  background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.dm-rw-filter-buttons button {white-space:nowrap;background:#fff9f1f5;border:1px solid #ebc2a8;border-radius:22px;padding:7px 10px;color:#795249;font-size:10px;font-weight:800;box-shadow:0 3px 9px #976b4830;
+  transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.dm-rw-filter-buttons button:hover {transform:translateY(-2px);box-shadow:0 6px 13px #976b4840}
+.dm-rw-filter-buttons button.dm-rw-filter-active {color:white;background:#e46096;border-color:#d5588c}
+.dm-rw-search {display:flex;align-items:center;gap:7px;flex:0 0 180px;height:31px;border:1px solid #e9c3a6;border-radius:19px;background:#fffaf3ef;padding:5px 11px;color:#a87867}
+.dm-rw-search input {width:100%;min-width:0;border:0;background:none;color:#644639;font:650 11px 'DM Sans',sans-serif;outline:0}
+.dm-rw-message {position:absolute;bottom:12px;right:13px;z-index:31;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  max-width:390px;padding:12px 13px;border:1px solid #dfb88f;border-radius:11px;background:#fff8eb;box-shadow:0 10px 25px #573e3855;font-size:11px;color:#634739}
+.dm-rw-error {border-color:#e191a5;background:#fff1f0;color:#8b304f}
+.dm-rw-message button {background:none;border:0;color:inherit;font-weight:800}
+
+/* Spotlight runway. Photo cards are large and NEVER blurred. */
+.dm-rw-gallery {height:100%;min-height:0;position:relative;isolation:isolate;outline:none}
+.dm-rw-gallery::before {content:"";pointer-events:none;position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:min(44vw,670px);height:86%;z-index:-1;
+  background:radial-gradient(ellipse at 50% 55%,rgba(255,253,225,.29),rgba(255,235,175,.08) 48%,transparent 76%);animation:dm-rw-stage-glimmer 5s ease-in-out infinite}
+@keyframes dm-rw-stage-glimmer {0%,100%{opacity:.6}50%{opacity:1}}
+.dm-rw-gallery-halo {position:absolute;pointer-events:none;top:50%;left:50%;width:310px;height:100%;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(ellipse,rgba(255,253,195,.53) 0%,rgba(255,236,148,.22) 38%,transparent 70%);filter:blur(25px);z-index:1}
+.dm-rw-gallery-track {position:absolute;inset:0;perspective:1250px;pointer-events:none}
+.dm-rw-polaroid {position:absolute;top:51%;left:50%;width:clamp(215px,18vw,290px);height:calc(100% - 12px);max-height:440px;min-height:215px;
+  padding:8px 8px 0;border:1px solid #fffdf8;border-radius:4px;background:#fff8ed;box-shadow:0 10px 24px #563e3161;
+  pointer-events:auto;z-index:4;transform:translate(-50%,-50%) scale(.85);transition:left .46s cubic-bezier(.18,.7,.24,1),transform .46s cubic-bezier(.18,.7,.24,1),filter .4s,box-shadow .4s;
+  filter:saturate(.9);will-change:transform;touch-action:pan-y}
+.dm-rw-polaroid[data-offset="-2"] {left:calc(50% - clamp(345px,28vw,505px));z-index:2;transform:translate(-50%,-50%) rotate(11deg) scale(.72)}
+ .dm-rw-polaroid[data-offset="-1"] {left:calc(50% - clamp(215px,16.8vw,280px));z-index:5;transform:translate(-50%,-50%) rotate(-6deg) scale(.86)}
+.dm-rw-polaroid[data-offset="1"] {left:calc(50% + clamp(215px,16.8vw,280px));z-index:5;transform:translate(-50%,-50%) rotate(6deg) scale(.86)}
+.dm-rw-polaroid[data-offset="2"] {left:calc(50% + clamp(345px,28vw,505px));z-index:2;transform:translate(-50%,-50%) rotate(-11deg) scale(.72)}
+.dm-rw-polaroid.dm-rw-neighbor:hover {filter:saturate(1);box-shadow:0 13px 30px #573d3777}
+.dm-rw-polaroid.dm-rw-center {z-index:9;transform:translate(-50%,-50%) rotate(0) scale(1.01);filter:none;
+  border:2px solid #fff8db;box-shadow:0 0 0 3px #efc56e,0 0 22px 4px rgba(255,236,148,.92),0 11px 31px #5b382c6b}
+.dm-rw-polaroid.dm-rw-center::after {content:"";position:absolute;inset:-7px;z-index:-1;border:1px solid #ffe1a2;border-radius:8px;animation:dm-rw-frame-glow 3.8s ease-in-out infinite}
+@keyframes dm-rw-frame-glow {0%,100%{box-shadow:0 0 6px #ffe6a266}50%{box-shadow:0 0 22px #fff6bece}}
+.dm-rw-photo-button {display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;background:transparent;text-align:left;color:#694637}
+.dm-rw-polaroid-photo {flex:1;min-height:0;overflow:hidden;background:#f1d9c7}
+.dm-rw-polaroid-photo>img {display:block;width:100%;height:100%;object-fit:contain;background:#d6b8a6;filter:none}
+.dm-rw-photo-missing {height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;color:#aa7e6b;font-size:11px}
+.dm-rw-polaroid-footer {flex:0 0 31px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 5px;color:#714b3e;font-size:11px;font-weight:850;min-width:0}
+.dm-rw-polaroid-footer>span:first-child {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dm-rw-tap {color:#c05284;font-size:9px;white-space:nowrap}
+.dm-rw-heart {position:absolute;top:14px;right:14px;z-index:5;display:grid;place-items:center;width:33px;height:33px;border:1px solid #fff;border-radius:50%;background:#fff9f1f3;color:#b45b7a;box-shadow:0 2px 8px #4d363b44;transition:transform .2s}
+.dm-rw-heart.dm-rw-liked {background:#ffd8e5;color:#da4882}.dm-rw-heart:hover {transform:scale(1.11)}
+.dm-rw-spotlight-stars {position:absolute;inset:-28px;z-index:-1;pointer-events:none}
+.dm-rw-spotlight-stars span {position:absolute;color:#fff5c2;text-shadow:0 0 6px #e3a14c,0 0 14px #fff1ad;font:normal 31px 'Playfair Display',serif;animation:dm-rw-star 2.9s ease-in-out infinite}
+.dm-rw-spotlight-stars span:nth-child(1){left:-13px;top:36px;animation-delay:-.6s}
+.dm-rw-spotlight-stars span:nth-child(2){right:-11px;top:11px;animation-delay:-1.7s}
+.dm-rw-spotlight-stars span:nth-child(3){right:-15px;bottom:40px;animation-delay:-2.1s}
+.dm-rw-spotlight-stars span:nth-child(4){left:-12px;bottom:70px;animation-delay:-1.2s}
+@keyframes dm-rw-star{0%,100%{opacity:.4;transform:scale(.84) rotate(-10deg)}50%{opacity:1;transform:scale(1.2) rotate(14deg)}}
+.dm-rw-arrow {position:absolute;top:50%;z-index:13;transform:translateY(-50%);display:grid;place-items:center;width:41px;height:41px;border:1px solid #eac3a5;border-radius:50%;background:#fff9eff5;color:#875646;box-shadow:0 5px 18px #583e2d4d}
+.dm-rw-arrow:hover:not(:disabled){color:#cd4e85;background:#fff1e6}.dm-rw-prev{left:3px}.dm-rw-next{right:3px}
+.dm-rw-carousel-bottom {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:0 10px;min-height:0;color:#6f493e;font-size:10px;text-shadow:0 1px #ffe4b6}
+.dm-rw-slide-caption {font-size:10px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-rw-dots {display:flex;align-items:center;justify-content:center;gap:7px}
+.dm-rw-dots button {width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#fff7ed;box-shadow:0 0 0 1px #d9a987}
+.dm-rw-dots button.active{width:20px;border-radius:15px;background:#e05b94;box-shadow:none}
+.dm-rw-position {justify-self:end;font-weight:850;display:flex;align-items:center;gap:8px}
+.dm-rw-more-inline {padding:3px 7px;background:#fff6e6;border:1px solid #deb79a;border-radius:8px;color:#835a44;font-size:9px;font-weight:800}
+
+/* Bottom zone NEVER changes the page height. A teaser is replaced by the details. */
+.dm-rw-reveal-note, .dm-rw-details {position:relative;grid-row:5;min-height:0;max-height:100%;margin:0;overflow:hidden;
+  background:rgba(255,249,238,.96);border:1px solid #fff8e8;border-radius:17px;box-shadow:0 8px 29px #72514059}
+.dm-rw-reveal-note {display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center;width:min(830px,96%);height:min(122px,100%);gap:15px;padding:10px 22px;background:rgba(255,249,238,.92);}
+.dm-rw-reveal-scrap {flex:0 0 70px;height:85px;display:grid;place-items:center;align-content:center;gap:5px;background:#e9f3ee;border:6px solid #fff;border-bottom-width:15px;box-shadow:2px 5px 12px #533a2d37;transform:rotate(-8deg);font:400 30px 'Playfair Display',serif;color:#d9548d}
+ .dm-rw-reveal-scrap span {font:900 7px 'DM Sans',sans-serif;letter-spacing:.1em;color:#b66b88}
+ .dm-rw-reveal-copy {max-width:385px}.dm-rw-reveal-copy h2{margin:7px 0;font:800 clamp(19px,2vw,24px)/1.1 'Playfair Display',Georgia,serif;color:#663b36}.dm-rw-reveal-copy p{font-size:10px;line-height:1.35;color:#956e60}
+.dm-rw-reveal-note>button{display:inline-flex;align-items:center;gap:6px;border:1px solid #c48b50;border-radius:8px;background:#ffdc7b;color:#624332;padding:7px 9px;font-size:10px;font-weight:850;white-space:nowrap;box-shadow:2px 3px 0 #b38660}
+.dm-rw-details {display:grid;grid-template-columns:minmax(220px,1.08fr) minmax(0,1.62fr) minmax(150px,.62fr);padding:13px 0;animation:dm-rw-detail-in .28s ease both}
+@keyframes dm-rw-detail-in{from{opacity:.75;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.dm-rw-details-intro {min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:7px;padding:1px 17px 0 20px;border-right:1px solid #ebd7c5}
+.dm-rw-detail-eyebrow{font-size:9px;letter-spacing:.15em;font-weight:850;color:#b95f83}
+.dm-rw-details-intro h2{margin:0;font:800 clamp(21px,2vw,31px)/1.07 'Playfair Display',Georgia,serif;color:#643b35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm-rw-details-intro h2 span {color:#e0508b;font:500 20px 'DM Sans',sans-serif}
+.dm-rw-details-intro>p {font-size:10px;line-height:1.3;color:#977166;margin:0}
+.dm-rw-detail-summary {display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:10px;font-weight:750;color:#8e685b}
+.dm-rw-detail-summary span{display:inline-flex;align-items:center;gap:4px}
+.dm-rw-detail-actions {display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.dm-rw-detail-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;border-radius:9px;padding:8px 9px;font-size:10px;font-weight:850}
+.dm-rw-wear-main{background:#ffdd79;border:1px solid #b88e4f;box-shadow:1px 2px 0 #ab8355;color:#624734}
+.dm-rw-favorite-action{background:#fff1e6;border:1px solid #efc0b5;color:#b3477a}
+.dm-rw-diary-toggle{align-self:start;border:0;border-bottom:1px solid #ca7497;background:none;color:#b3527b;font-size:10px;font-weight:800;padding:1px 0;margin:1px 0 0;display:flex;align-items:center;gap:5px}
+.dm-rw-breakdown {min-width:0;display:flex;flex-direction:column;overflow:hidden;padding:2px 15px}
+.dm-rw-breakdown-heading {display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.dm-rw-breakdown-heading span{font-size:10px;letter-spacing:.12em;font-weight:850;color:#b95380}.dm-rw-breakdown-heading small{font-size:9px;color:#977b6f}
+.dm-rw-pieces {display:flex;gap:8px;flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#ddb99f transparent;padding:0 1px 3px}
+.dm-rw-piece {flex:0 0 clamp(90px,7.75vw,114px);min-width:0;display:flex;flex-direction:column;gap:2px;background:#fffcf6;border:1px solid #f0d8c5;border-radius:10px;padding:4px;color:#764d44}
+.dm-rw-piece-visual {flex:1;min-height:0;overflow:hidden;display:grid;place-items:center;border-radius:7px;background:#f5e6df;color:#b68e84}
+.dm-rw-piece-visual img{width:100%;height:100%;object-fit:contain}.dm-rw-piece>span{font-size:9px;font-weight:850;color:#a7786b;padding-left:3px}
+.dm-rw-piece strong{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px 2px}.dm-rw-piece small{font-size:9px;color:#b26d78}
+.dm-rw-no-pieces{font-size:11px;color:#966d5e}
+.dm-rw-details-aside {min-width:0;display:flex;flex-direction:column;gap:6px;padding:0 13px 0 17px;border-left:1px solid #ead3c4}
+.dm-rw-aside-script{font:italic 17px/1.1 'Playfair Display',Georgia,serif;color:#d55c8e;transform:rotate(-4deg);margin:1px 0 4px}
+.dm-rw-source-tag{align-self:start;border:1px solid #e8c0a9;border-radius:18px;background:#fff1e4;padding:4px 7px;font-size:9px;font-weight:850;color:#8b6052}
+.dm-rw-aside-date{font-size:10px;font-weight:800;color:#785445}
+.dm-rw-delete{display:flex;align-items:center;gap:5px;margin-top:auto;padding:0;border:0;background:none;color:#b65d75;text-decoration:underline;font-size:9px;font-weight:800;text-align:left}
+/* The diary floats INSIDE the detail panel; the page never grows. */
+.dm-rw-diary {position:absolute;right:12px;bottom:12px;z-index:20;width:min(330px,45%);max-height:calc(100% - 24px);overflow-y:auto;
+  padding:12px 13px;border:1px solid #e3bea5;border-radius:12px;background:#fff9f0;box-shadow:0 8px 27px #6d4a3459;scrollbar-width:thin}
+.dm-rw-diary-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.dm-rw-diary h3{font:800 17px 'Playfair Display',serif;margin:0 0 6px;color:#634239}
+.dm-rw-diary-head button{border:0;background:none;color:#855e51}.dm-rw-diary p{font-size:10px;line-height:1.35;color:#8c6e5e}
+.dm-rw-diary ul{list-style:none;padding:0;margin:0}.dm-rw-diary li{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #f0dbce;font-size:10px}
+.dm-rw-diary li span,.dm-rw-diary li button{display:inline-flex;align-items:center;gap:5px}.dm-rw-diary li button{background:none;border:0;color:#b45379;font-size:10px;font-weight:800}
+.dm-rw-empty {grid-row:3/6;align-self:stretch;justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:min(560px,100%);padding:24px;
+  background:#fff9edeb;border:1px dashed #d6a684;border-radius:17px;box-shadow:0 7px 22px #784a363b;text-align:center;color:#784e43}
+.dm-rw-empty>span{font-size:38px;color:#d95086}.dm-rw-empty h2{margin:0;font:800 25px 'Playfair Display',Georgia,serif}.dm-rw-empty p{font-size:12px;line-height:1.5}
+.dm-rw-empty button{display:flex;align-items:center;gap:6px;border:1px solid #d4a058;border-radius:9px;background:#ffdd7b;color:#634638;padding:9px 12px;font-size:11px;font-weight:800}
+.dm-rw-loading-star{animation:dm-rw-star 2s ease-in-out infinite}
+
+/* Profile is an accessible dialog and is allowed an INTERNAL scroll on tiny screens. */
+.dm-rw-profile-overlay {position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:#422c3780;backdrop-filter:blur(5px)}
+.dm-rw-profile-card {position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(420px,100%);max-height:90dvh;overflow:auto;
+  border:2px solid #fff;border-radius:19px;background:#fff9ee;padding:30px 25px;text-align:center;box-shadow:0 15px 42px #462c295c}
+.dm-rw-profile-card h2{font:800 31px 'Playfair Display',Georgia,serif;margin:0}.dm-rw-profile-card p{margin:0;font-weight:800}.dm-rw-profile-card small{color:#987064;overflow-wrap:anywhere}
+.dm-rw-profile-avatar{display:grid;place-items:center;width:55px;height:55px;background:#f9d987;border-radius:50%;font:800 28px 'Playfair Display',serif;color:#654132}
+.dm-rw-profile-close{position:absolute;top:12px;right:12px;border:0;background:none;color:#744d42}
+.dm-rw-profile-card>button:not(.dm-rw-profile-close){display:flex;align-items:center;gap:7px;border:1px solid #e5c1a8;border-radius:9px;background:#ffead9;color:#694436;padding:9px 12px;font-size:11px;font-weight:750}
+
+@media (max-width:1200px) and (min-width:821px) {
+  .dm-rw-content{padding-left:30px;padding-right:30px}
+  .dm-rw-intro-row{grid-template-columns:minmax(0,1fr) minmax(320px,460px) minmax(0,1fr);gap:4px}
+  .dm-rw-intro h1{font-size:51px}
+  .dm-rw-stats{gap:6px}.dm-rw-stat{width:74px;height:68px}.dm-rw-stat strong{font-size:25px}
+  .dm-rw-polaroid{width:clamp(195px,21vw,260px)}
+  .dm-rw-polaroid[data-offset="-1"]{left:calc(50% - clamp(165px,19vw,235px))}
+  .dm-rw-polaroid[data-offset="1"]{left:calc(50% + clamp(165px,19vw,235px))}
+  .dm-rw-polaroid[data-offset="-2"]{left:calc(50% - clamp(307px,35vw,405px))}
+  .dm-rw-polaroid[data-offset="2"]{left:calc(50% + clamp(307px,35vw,405px))}
+  .dm-rw-details{grid-template-columns:minmax(175px,.95fr) minmax(0,1.5fr) minmax(120px,.57fr)}
+  .dm-rw-details-intro{padding-left:13px;padding-right:11px}.dm-rw-details-aside{padding-left:12px;padding-right:9px}
+  .dm-rw-piece{flex-basis:96px}
+}
+@media (max-height:790px) and (min-width:821px) {
+  .dm-rw-navbar{flex-basis:45px;margin-top:6px;padding-top:3px;padding-bottom:3px}
+  .dm-rw-content{grid-template-rows:110px 28px minmax(190px,1fr) 16px minmax(142px,151px);row-gap:4px;padding-top:4px;padding-bottom:5px}
+  .dm-rw-intro h1{font-size:clamp(41px,3.65vw,51px)}
+  .dm-rw-intro p{font-size:9px}
+  .dm-rw-stat{height:68px}
+  .dm-rw-stat strong{font-size:22px}
+  .dm-rw-detail-actions button{padding:7px 8px}
+  .dm-rw-details{padding-top:8px;padding-bottom:8px}
+  .dm-rw-details-intro{gap:4px}
+  .dm-rw-detail-actions button{padding:6px 8px}
+}
+/* An actual phone cannot show a runway and the full breakdown at readable size
+   on one screen; fall back to accessible internal page scrolling there. */
+@media (max-width:820px) {
+  .dm-rw-page{height:auto;min-height:100dvh;overflow:visible}
+  .dm-rw-navbar{flex:0 0 auto;grid-template-columns:1fr auto;gap:8px;width:calc(100% - 22px);margin-top:8px;padding:7px 12px}
+  .dm-rw-logo{font-size:25px!important}.dm-rw-nav-links{grid-row:2;grid-column:1/-1;justify-self:center}
+  .dm-rw-user-zone{grid-column:2;grid-row:1}.dm-rw-nav-links button{padding:8px 12px;font-size:10px}
+  .dm-rw-content{display:flex;flex-direction:column;overflow:visible;padding:18px 15px 27px;gap:13px}
+  .dm-rw-intro-row{display:flex;align-items:center;flex-direction:column;gap:16px;padding:0}
+  .dm-rw-intro{grid-template-columns:1fr;width:100%;text-align:center}.dm-rw-intro h1{font-size:52px}.dm-rw-intro p{font-size:11px;grid-column:1}
+  .dm-rw-create{grid-column:1;justify-self:center;margin-top:8px}
+  .dm-rw-stats{width:100%;justify-content:center;gap:12px}.dm-rw-stat{width:30%;max-width:110px;height:76px}
+  .dm-rw-filters{padding:0;flex-direction:column;align-items:stretch}.dm-rw-filter-buttons{flex-wrap:wrap}
+  .dm-rw-search{flex:none;width:100%}
+  .dm-rw-gallery{height:clamp(305px,73vw,400px)}
+  .dm-rw-polaroid{width:clamp(166px,35vw,230px);height:calc(100% - 25px)}
+  .dm-rw-polaroid[data-offset="-2"],.dm-rw-polaroid[data-offset="2"]{display:none}
+  .dm-rw-polaroid[data-offset="-1"]{left:calc(50% - 31vw);transform:translate(-50%,-50%) rotate(-7deg) scale(.75)}
+  .dm-rw-polaroid[data-offset="1"]{left:calc(50% + 31vw);transform:translate(-50%,-50%) rotate(7deg) scale(.75)}
+  .dm-rw-arrow{width:34px;height:34px}.dm-rw-prev{left:-8px}.dm-rw-next{right:-8px}
+  .dm-rw-reveal-note{min-height:170px;padding:16px;gap:11px}.dm-rw-reveal-scrap{flex-basis:65px;height:80px;font-size:28px;border-width:5px;border-bottom-width:14px}
+  .dm-rw-reveal-note>button{font-size:10px;padding:9px}
+  .dm-rw-details{display:flex;flex-direction:column;gap:12px;max-height:none;padding:16px;overflow:visible}
+  .dm-rw-details-intro{border-right:0;border-bottom:1px solid #ebd7c5;padding:0 0 14px}
+  .dm-rw-breakdown{min-height:185px;padding:0}.dm-rw-pieces{min-height:150px}
+  .dm-rw-details-aside{border-left:0;border-top:1px solid #ebd7c5;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 0 0}
+  .dm-rw-aside-script{display:none}.dm-rw-delete{margin-left:auto;margin-top:0}
+  .dm-rw-diary{right:9px;bottom:9px;max-height:185px;width:min(330px,calc(100% - 18px))}
+  .dm-rw-carousel-bottom{padding:0}
+  .dm-rw-room{position:fixed;background-position:center}
+}
+@media (prefers-reduced-motion:reduce) {
+  .dm-rw-page *, .dm-rw-page *::before, .dm-rw-page *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* -------------------------------------------------------------
+   Filter placement: standalone pills aligned with the left side
+   of the title row. Nothing translucent behind the pills.
+   ------------------------------------------------------------- */
+@media (min-width: 821px) {
+  .dm-rw-details-intro { gap: 4px; }
+  .dm-rw-details-intro h2 {
+    flex: 0 0 auto;
+    font-size: clamp(20px, 1.5vw, 26px);
+    line-height: 1.16;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+  .dm-rw-details-intro > p,
+  .dm-rw-details-intro > .dm-rw-detail-eyebrow,
+  .dm-rw-detail-summary,
+  .dm-rw-detail-actions,
+  .dm-rw-diary-toggle { flex-shrink: 0; }
+}
+/* When side columns narrow, pills wrap neatly within their own column. */
+@media (min-width: 821px) and (max-width: 1400px) {
+  .dm-rw-filter-buttons { flex-wrap:wrap;align-content:start;gap:5px;max-width:100%;margin-top:12px; }
+  .dm-rw-filter-buttons button { padding:5px 8px;font-size:9px; }
+}
+@media (min-width: 821px) and (max-width: 1010px) {
+  .dm-rw-filter-buttons {margin-top:4px;gap:4px}
+  .dm-rw-filter-buttons button {padding:4px 6px;font-size:9px}
+}
+@media (min-width: 821px) and (max-height: 730px) {
+  .dm-rw-filter-buttons {margin-top:8px;gap:5px;}
+  .dm-rw-filter-buttons button {padding:5px 8px;}
+  .dm-rw-details-intro > p { display: none; }
+}
+@media (max-width: 820px) {
+  .dm-rw-intro {order:0}
+  .dm-rw-filter-buttons {order:1;align-self:center;justify-self:center;justify-content:center;flex-wrap:wrap;margin:0;max-width:100%;}
+  .dm-rw-stats {order:2}
+}

@@ -1,0 +1,141 @@
+{
+  "version": "quiz-v1",
+  "questions": [
+    {
+      "id": "q1_styles_like",
+      "type": "ranked_choice",
+      "field": "favorite_styles",
+      "prompt_fr": "Quels styles te ressemblent le plus ?",
+      "help_fr": "Choisis jusqu'à 3 styles, dans l'ordre : le premier est celui qui te correspond le mieux.",
+      "required": true,
+      "min_choices": 1,
+      "max_choices": 3,
+      "options": [
+        {"key": "casual", "label_fr": "Décontracté", "description_fr": "Confortable et simple, pour tous les jours"},
+        {"key": "streetwear", "label_fr": "Streetwear", "description_fr": "Sweats, baskets, coupes amples, style urbain"},
+        {"key": "classic", "label_fr": "Classique", "description_fr": "Pièces intemporelles, chemises, pantalons à pinces"},
+        {"key": "sporty", "label_fr": "Sportif", "description_fr": "Survêtements, tissus techniques, look actif"},
+        {"key": "elegant", "label_fr": "Élégant", "description_fr": "Tenues soignées, robes, costumes, tissus nobles"},
+        {"key": "bohemian", "label_fr": "Bohème", "description_fr": "Motifs, matières fluides, touches artisanales"},
+        {"key": "minimalist", "label_fr": "Minimaliste", "description_fr": "Lignes épurées, peu de couleurs, basiques"}
+      ]
+    },
+    {
+      "id": "q2_styles_dislike",
+      "type": "multi_choice",
+      "field": "disliked_styles",
+      "prompt_fr": "Y a-t-il des styles qui ne te ressemblent pas du tout ?",
+      "help_fr": "Optionnel : jusqu'à 2 styles que tu ne veux pas voir.",
+      "required": false,
+      "min_choices": 0,
+      "max_choices": 2,
+      "options": [
+        {"key": "casual", "label_fr": "Décontracté"},
+        {"key": "streetwear", "label_fr": "Streetwear"},
+        {"key": "classic", "label_fr": "Classique"},
+        {"key": "sporty", "label_fr": "Sportif"},
+        {"key": "elegant", "label_fr": "Élégant"},
+        {"key": "bohemian", "label_fr": "Bohème"},
+        {"key": "minimalist", "label_fr": "Minimaliste"}
+      ]
+    },
+    {
+      "id": "q3_colors_like",
+      "type": "multi_choice",
+      "field": "liked_colors",
+      "prompt_fr": "Quelles couleurs aimes-tu porter ?",
+      "help_fr": "Optionnel : jusqu'à 5 couleurs.",
+      "required": false,
+      "min_choices": 0,
+      "max_choices": 5,
+      "options": [
+        {"key": "black", "label_fr": "Noir"},
+        {"key": "white", "label_fr": "Blanc"},
+        {"key": "grey", "label_fr": "Gris"},
+        {"key": "beige", "label_fr": "Beige"},
+        {"key": "brown", "label_fr": "Marron"},
+        {"key": "camel", "label_fr": "Camel"},
+        {"key": "navy", "label_fr": "Bleu marine"},
+        {"key": "blue", "label_fr": "Bleu"},
+        {"key": "green", "label_fr": "Vert"},
+        {"key": "red", "label_fr": "Rouge"},
+        {"key": "pink", "label_fr": "Rose"},
+        {"key": "yellow", "label_fr": "Jaune"},
+        {"key": "orange", "label_fr": "Orange"},
+        {"key": "purple", "label_fr": "Violet"},
+        {"key": "silver", "label_fr": "Argent"}
+      ]
+    },
+    {
+      "id": "q4_colors_avoid",
+      "type": "multi_choice",
+      "field": "avoided_colors",
+      "prompt_fr": "Y a-t-il des couleurs que tu ne portes jamais ?",
+      "help_fr": "Optionnel : jusqu'à 3 couleurs. Elles seront exclues de toutes les recommandations.",
+      "required": false,
+      "min_choices": 0,
+      "max_choices": 3,
+      "options": [
+        {"key": "black", "label_fr": "Noir"},
+        {"key": "white", "label_fr": "Blanc"},
+        {"key": "grey", "label_fr": "Gris"},
+        {"key": "beige", "label_fr": "Beige"},
+        {"key": "brown", "label_fr": "Marron"},
+        {"key": "camel", "label_fr": "Camel"},
+        {"key": "navy", "label_fr": "Bleu marine"},
+        {"key": "blue", "label_fr": "Bleu"},
+        {"key": "green", "label_fr": "Vert"},
+        {"key": "red", "label_fr": "Rouge"},
+        {"key": "pink", "label_fr": "Rose"},
+        {"key": "yellow", "label_fr": "Jaune"},
+        {"key": "orange", "label_fr": "Orange"},
+        {"key": "purple", "label_fr": "Violet"},
+        {"key": "silver", "label_fr": "Argent"}
+      ]
+    },
+    {
+      "id": "q5_never_worn",
+      "type": "multi_choice",
+      "field": "never_worn",
+      "prompt_fr": "Y a-t-il des types de pièces que tu ne portes jamais ?",
+      "help_fr": "Optionnel. Ces catégories seront exclues des tenues proposées.",
+      "required": false,
+      "min_choices": 0,
+      "max_choices": null,
+      "options": [
+        {"key": "TOP", "label_fr": "Hauts"},
+        {"key": "BOTTOM", "label_fr": "Bas"},
+        {"key": "DRESS", "label_fr": "Robes"},
+        {"key": "SHOES", "label_fr": "Chaussures"},
+        {"key": "OUTERWEAR", "label_fr": "Vestes et manteaux"},
+        {"key": "ACCESSORY", "label_fr": "Accessoires"}
+      ]
+    },
+    {
+      "id": "q6_occasions",
+      "type": "frequency",
+      "field": "occasion_frequency",
+      "prompt_fr": "À quelle fréquence t'habilles-tu pour ces occasions ?",
+      "help_fr": "Optionnel : indique la fréquence pour chaque occasion.",
+      "required": false,
+      "scale_labels_fr": ["Jamais", "Rarement", "Souvent", "Très souvent"],
+      "options": [
+        {"key": "casual", "label_fr": "Tous les jours, décontracté"},
+        {"key": "work", "label_fr": "Travail ou études"},
+        {"key": "formal", "label_fr": "Cérémonie, mariage, soirée habillée"},
+        {"key": "party", "label_fr": "Sortie, fête"},
+        {"key": "sport", "label_fr": "Sport"}
+      ]
+    },
+    {
+      "id": "q7_budget",
+      "type": "number",
+      "field": "monthly_budget_tnd",
+      "prompt_fr": "Quel budget mensuel veux-tu consacrer à tes vêtements ?",
+      "help_fr": "Optionnel, en dinars tunisiens (TND). Tu pourras le modifier à tout moment.",
+      "required": false,
+      "unit": "TND",
+      "min_value": 0
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Dépendances de l'assistant (Cher). La plupart sont déjà dans le projet ; httpx sert aux appels internes M4/M5/M6A.
+requests>=2.31
+httpx>=0.27
+numpy
+pydantic>=2
+pillow

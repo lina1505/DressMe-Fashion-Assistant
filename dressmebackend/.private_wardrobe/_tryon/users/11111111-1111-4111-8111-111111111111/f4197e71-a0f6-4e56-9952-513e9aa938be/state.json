@@ -1,0 +1,33 @@
+{
+  "session_id": "f4197e71-a0f6-4e56-9952-513e9aa938be",
+  "user_id": "11111111-1111-4111-8111-111111111111",
+  "created_at": "2026-10-29T17:40:24.161867+00:00",
+  "original_is_dress": false,
+  "core": {
+    "upper": "9d7759d4-1d75-44a4-86f9-210f795cf818",
+    "lower": "8b79e94d-589f-43b3-83e0-f817298a3be2",
+    "onepiece": null
+  },
+  "steps": [
+    {
+      "image_id": "5a373bb6-b704-4469-95ee-933a2efc5521",
+      "stage": "core",
+      "core": {
+        "upper": "9d7759d4-1d75-44a4-86f9-210f795cf818",
+        "lower": "8b79e94d-589f-43b3-83e0-f817298a3be2",
+        "onepiece": null
+      },
+      "meta": {
+        "seconds": 28.84,
+        "width": 368,
+        "height": 640,
+        "refs": 3,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "core"
+      }
+    }
+  ],
+  "updated_at": "2026-10-29T17:41:18.443819+00:00"
+}

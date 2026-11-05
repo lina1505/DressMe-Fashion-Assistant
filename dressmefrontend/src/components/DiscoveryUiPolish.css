@@ -1,0 +1,459 @@
+/* ================================================================
+   DRESSME · DISCOVERY PANELS (presentation-only integration)
+   Works with the existing OutfitGenerator and WardrobeGaps markup.
+   No item data, services, event handlers, scores or links are replaced.
+   ================================================================ */
+.dm-discovery-host {
+  --du-pink: #ec518a;
+  --du-pink-soft: #fff0f5;
+  --du-ink: #4c302c;
+  --du-text: #795b50;
+  --du-cream: #fff9f1;
+  --du-gold: #ffdf7d;
+  --du-border: #f0d6c4;
+  --du-shadow: 0 20px 70px #29191088;
+  color-scheme: light;
+  font-family: 'DM Sans', sans-serif;
+}
+.dm-discovery-host *, .dm-discovery-host *::before, .dm-discovery-host *::after { box-sizing: border-box; }
+.dm-discovery-host .dm-closet-modal-scrim {
+  position: fixed;
+  z-index: 500;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(10px, 2.4vh, 24px) clamp(10px, 2.2vw, 30px);
+  background: rgba(40, 25, 26, .68);
+  backdrop-filter: blur(9px) saturate(.9);
+  -webkit-backdrop-filter: blur(9px) saturate(.9);
+  overflow: hidden;
+}
+.dm-discovery-host .dm-closet-modal.p5-modal {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  width: min(1510px, 96vw);
+  max-width: none;
+  height: min(91dvh, 880px);
+  max-height: 91dvh;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(17px, 2vw, 29px);
+  background: linear-gradient(135deg, rgba(255, 251, 244, .99), rgba(255, 244, 235, .99));
+  border: 1px solid #fffaf5;
+  border-radius: clamp(17px, 1.9vw, 24px);
+  box-shadow: 6px 9px 0 #e86599, var(--du-shadow);
+  overflow: hidden;
+  color: var(--du-ink);
+  text-align: left;
+}
+.dm-discovery-host .p5-modal::before {
+  content: '';
+  position: absolute;
+  top: -155px;
+  left: -135px;
+  width: 390px;
+  height: 320px;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle, #fff2cd8e, transparent 70%);
+}
+.dm-discovery-host .p5-modal > .dm-closet-eyebrow {
+  display: block;
+  flex: 0 0 auto;
+  margin: 0 50px 2px;
+  font-size: 9px;
+  letter-spacing: .22em;
+  text-align: center;
+  color: var(--du-pink);
+}
+.dm-discovery-host .p5-modal > h2 {
+  display: block;
+  flex: 0 0 auto;
+  margin: 0 45px 8px;
+  font: 800 clamp(31px, 3.2vw, 50px)/1.1 'Playfair Display', Georgia, serif;
+  letter-spacing: -1.3px;
+  color: #54302d;
+  text-align: center;
+}
+.dm-discovery-host .p5-pink { color: var(--du-pink); font-style: italic; }
+.dm-discovery-host .p5-modal > .dm-closet-modal-close {
+  top: 13px;
+  right: 17px;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #efd2bf;
+  border-radius: 50%;
+  background: #fffaf3;
+  color: #76473b;
+  font-size: 23px;
+  transition: background .2s, transform .2s;
+}
+.dm-discovery-host .dm-closet-modal-close:hover { background: #ffe3ea; transform: rotate(90deg); }
+.dm-discovery-host button:focus-visible, .dm-discovery-host a:focus-visible,
+.dm-discovery-host input:focus-visible, .dm-discovery-host select:focus-visible {
+  outline: 3px solid #e75c94;
+  outline-offset: 2px;
+}
+.dm-discovery-host .p5-modal > p,
+.dm-discovery-host .p5-modal > .m3-cl-intro {
+  margin: 2px auto 12px;
+  max-width: 790px;
+  flex-shrink: 0;
+  color: var(--du-text);
+  font-size: clamp(11px, 1vw, 13px);
+  text-align: center;
+  line-height: 1.5;
+}
+/* Controls stay accessible while users browse dozens of looks or gaps. */
+.dm-discovery-host .p5-form {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0 14px;
+  background: rgba(255, 255, 255, .8);
+  border: 1px solid #f0d8c8;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px #61392c0c;
+}
+.dm-discovery-host .p5-form > label {
+  min-width: 105px;
+  flex: 0 1 auto;
+  text-transform: none;
+  letter-spacing: .02em;
+  font-size: 11px;
+  font-weight: 800;
+  color: #825a4c;
+}
+.dm-discovery-host .p5-form > label:has(select) { min-width: 135px; }
+.dm-discovery-host .p5-form > label:has(select option[value=""]) { min-width: min(235px, 24vw); }
+.dm-discovery-host .p5-form select, .dm-discovery-host .p5-form input[type=number] {
+  max-width: 100%;
+  min-height: 43px;
+  height: 43px;
+  width: 100%;
+  padding: 0 11px;
+  font-size: 12px;
+  font-weight: 650;
+  border: 1px solid #eacbb6;
+  border-radius: 9px;
+  background: #fffaf4;
+  color: #543831;
+}
+.dm-discovery-host .p5-form .p5-check,
+.dm-discovery-host .p5-form label:has(input[type=checkbox]) {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-width: max-content;
+  height: 43px;
+  gap: 8px;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 750;
+}
+.dm-discovery-host input[type=checkbox] { width: 16px; height: 16px; accent-color: #ea5188; }
+.dm-discovery-host .p5-btn {
+  flex-shrink: 0;
+  height: 43px;
+  border: 1px solid #d94882;
+  border-radius: 10px;
+  padding: 0 19px;
+  background: linear-gradient(135deg,#ed6297,#e74484);
+  box-shadow: 2px 3px 0 #b9416e;
+  color: white;
+  font-weight: 850;
+  transition: transform .18s, box-shadow .18s;
+}
+.dm-discovery-host .p5-btn:hover:not(:disabled) {transform: translateY(-2px);box-shadow: 3px 5px 0 #b9416e;}
+.dm-discovery-host .p5-btn-small { height: 31px; padding: 0 12px; font-size: 11px; }
+.dm-discovery-host .p5-required {
+  flex: 0 0 auto;
+  max-height: 100px;
+  margin: -6px 0 9px;
+  padding: 6px 10px;
+  border: 1px solid #f2d7c4;
+  background: #fff6eb;
+  border-radius: 10px;
+}
+.dm-discovery-host .p5-required .p5-piece-img {height: 64px;width: 64px;}
+.dm-discovery-host .p5-required .p5-piece {flex-basis: 68px;}
+.dm-discovery-host .p5-error, .dm-discovery-host .p5-warning {
+  flex-shrink: 0;
+  border-radius: 9px;
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 6px 0;
+}
+/* Scroll the RESULTS, never the room or page. */
+.dm-discovery-host-outfit .p5-modal > .p5-results {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  align-items: start;
+  gap: 14px;
+  padding: 4px 7px 15px 2px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #df9cb1 #f9e9df;
+}
+.dm-discovery-host-outfit .p5-results > .p5-warning,
+.dm-discovery-host-outfit .p5-results > .p5-gaps,
+.dm-discovery-host-outfit .p5-results > .p5-details,
+.dm-discovery-host-outfit .p5-results > .p5-diagnosis {
+  grid-column: 1 / -1;
+}
+.dm-discovery-host .p5-outfit {
+  min-width: 0;
+  margin: 0;
+  padding: 13px 13px 12px;
+  border: 1px solid #ecd4c7;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #fffaf3 0%,#fffef9 74%);
+  box-shadow: 0 5px 16px #774a3818;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.dm-discovery-host .p5-outfit:hover {transform:translateY(-2px);border-color:#e5a8b7;box-shadow:0 9px 22px #774a3824;}
+.dm-discovery-host .p5-outfit > header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 11px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #f2e1d5;
+}
+.dm-discovery-host .p5-rank { color: #e75b90; font-size: 23px; }
+.dm-discovery-host .p5-outfit > header strong {font-size:17px;line-height:1.2;color:#583530;}
+.dm-discovery-host .p5-total {
+  padding: 6px 10px;
+  border-radius: 22px;
+  background: #ffdf77;
+  box-shadow: inset 0 0 0 1px #edc865;
+  color: #5f4430;
+  font-size: 13px;
+}
+.dm-discovery-host .p5-pieces {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  gap: 10px;
+  padding: 3px 3px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #dfb9a0 transparent;
+}
+.dm-discovery-host .p5-piece {
+  flex: 0 0 clamp(94px, 7vw, 120px);
+  scroll-snap-align: start;
+  padding: 3px;
+  gap: 3px;
+  min-width: 0;
+  text-align: center;
+}
+.dm-discovery-host .p5-piece-img {
+  width: 100%;
+  height: clamp(110px, 13vh, 142px);
+  padding: 3px;
+  border: 5px solid white;
+  border-bottom-width: 10px;
+  border-radius: 3px;
+  background: #f4e6dc;
+  object-fit: contain;
+  box-shadow: 0 4px 11px #70472d20;
+}
+.dm-discovery-host .p5-piece small {font-size: 10px;}
+.dm-discovery-host .p5-piece-colour {font-size: 10px;}
+.dm-discovery-host .p5-outfit > footer {line-height: 1.5;color:#8e6756;}
+.dm-discovery-host .p5-outfit > footer > span {border-radius:13px;padding:3px 7px;background:#fff0e7;}
+.dm-discovery-host .m3-why {
+  margin-top: 9px;
+  padding: 7px 12px;
+  border: 1px solid #eab8c8;
+  border-radius: 9px;
+  background: #fff2f6;
+  color: #bf4f7c;
+  font-size: 12px;
+}
+.dm-discovery-host .m3-panel {
+  padding: 11px;
+  margin-top: 9px;
+  border: 1px solid #f1d5c7;
+  border-radius: 12px;
+  background: #fff7ed;
+}
+.dm-discovery-host .m3-panel .m3-foot {font-size:9px;color:#876f67;}
+.dm-discovery-host .p5-gaps {border-style:solid;background:#fff8f2;}
+.dm-discovery-host .p5-details {padding: 7px 10px;border:1px solid #f0d5c7;border-radius:9px;color:#89695e;}
+/* Gap Finder: controls at top, tall independently scrolling list. */
+.dm-discovery-host-gaps .p5-modal {gap: 0;}
+.dm-discovery-host-gaps .p5-modal > .m3-cl-levels {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 7px;
+  margin: 2px 0 8px;
+}
+.dm-discovery-host-gaps .m3-cl-levels button {
+  padding: 8px 14px;
+  border-radius: 22px;
+  border-color: #ead3c6;
+  background: #fffaf6;
+  color: #6d4d42;
+}
+.dm-discovery-host-gaps .m3-cl-levels button.on {
+  background: #ec629a;
+  border-color: #da4a83;
+  color: #fff;
+}
+.dm-discovery-host-gaps .m3-test {flex: 0 0 auto; margin: 2px 0 8px;}
+.dm-discovery-host-gaps .m3-test-body {padding: 9px 12px;}
+.dm-discovery-host-gaps .p5-modal > [aria-live="polite"] {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  padding: 1px 8px 15px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #df9cb1 #f9e9df;
+}
+.dm-discovery-host-gaps .m3-cl-summary {
+  display:grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin: 3px 0 14px;
+}
+.dm-discovery-host-gaps .m3-cl-summary > div {
+  padding: 10px;
+  background: #fff7ef;
+  border: 1px solid #f1d6c9;
+  border-radius: 13px;
+}
+.dm-discovery-host-gaps .m3-cl-summary strong {font-size: 28px;}
+.dm-discovery-host-gaps .m3-gap {
+  padding: 13px;
+  border: 1px solid #ecd2c4;
+  border-radius: 15px;
+  background: #fffaf6;
+  margin: 0 0 13px;
+}
+.dm-discovery-host-gaps .m3-gap-head {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: 13px;
+  align-items: center;
+}
+.dm-discovery-host-gaps .m3-cl-thumb {width: 95px;}
+.dm-discovery-host-gaps .m3-cl-thumb img,.dm-discovery-host-gaps .m3-cl-thumb > span {
+  width: 95px;
+  height: 115px;
+  object-fit: contain;
+  background: #f5ece3;
+}
+.dm-discovery-host-gaps .m3-gap-why {
+  color: #553730;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+.dm-discovery-host-gaps .m3-gap-products {
+  display: flex;
+  gap: 11px;
+  max-width: 100%;
+  margin-top: 13px;
+  padding: 4px 4px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #dea5b3 #fff0e4;
+}
+.dm-discovery-host-gaps .m3-gap-product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 clamp(154px, 16vw, 212px);
+  scroll-snap-align: start;
+  gap: 5px;
+  padding: 8px;
+  border: 1px solid #f1d6c9;
+  border-radius: 12px;
+  background: #fffdfa;
+  color: #553930;
+  transition: transform .2s, box-shadow .2s;
+}
+.dm-discovery-host-gaps .m3-gap-product:hover {transform:translateY(-2px);box-shadow:0 6px 18px #69433424;}
+.dm-discovery-host-gaps .m3-gap-product img {
+  display:block;
+  width:100%;
+  height:clamp(136px,17vh,185px);
+  aspect-ratio:auto;
+  object-fit:contain;
+  background:#f8ece5;
+}
+.dm-discovery-host-gaps .m3-gap-compat {
+  background:#fff1c5;
+  color:#79521e;
+  padding:5px 8px;
+  border-radius:10px;
+}
+.dm-discovery-host-gaps .m3-gap-product strong {min-height:32px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.35;}
+.dm-discovery-host-gaps .m3-gap-product b {color:#c84277;margin-top:auto;font-size:13px;}
+.dm-discovery-host-gaps .m3-gap-product:focus-visible {outline:3px solid #ef70a1;outline-offset:2px;}
+/* Reuse existing results; more than one gap is accommodated as a vertical list. */
+.dm-discovery-host-gaps .m3-cl-empty {margin:12px 0;background:#fff6ec;border-radius:12px;}
+/* All content remains scrollable even when legacy JSX has an unexpected result wrapper. */
+.dm-discovery-host-outfit .p5-modal:not(:has(> .p5-results)),
+.dm-discovery-host-gaps .p5-modal:not(:has(> [aria-live="polite"])) {overflow-y:auto;overscroll-behavior-y:contain;}
+@media (min-width: 1450px) {
+  .dm-discovery-host-outfit .p5-modal > .p5-results {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media (max-width: 1050px) {
+  .dm-discovery-host .p5-form {gap:8px;padding:10px;}
+  .dm-discovery-host .p5-form > label {min-width:100px;}
+  .dm-discovery-host-outfit .p5-modal > .p5-results {grid-template-columns:1fr;}
+  .dm-discovery-host-gaps .p5-modal > [aria-live="polite"] {overflow-y:auto;}
+}
+@media (max-width: 700px) {
+  .dm-discovery-host .dm-closet-modal-scrim {padding:8px;}
+  .dm-discovery-host .dm-closet-modal.p5-modal {width:100%;height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);padding:16px 12px;border-radius:16px;}
+  .dm-discovery-host .p5-modal > h2 {font-size:clamp(27px,6vw,38px);margin-bottom:7px;}
+  .dm-discovery-host .p5-form {max-height:34dvh;overflow-y:auto;flex-wrap:wrap;}
+  .dm-discovery-host .p5-form > label {flex:1 1 105px;min-width:0;}
+  .dm-discovery-host .p5-form > label:has(select option[value=""]) {min-width:150px;}
+  .dm-discovery-host .p5-form .p5-check {min-width:max-content;flex-basis:auto;}
+  .dm-discovery-host .p5-btn {flex:1 1 auto;}
+  .dm-discovery-host .p5-piece{flex-basis:95px;}
+  .dm-discovery-host-gaps .m3-cl-summary{gap:5px;}
+  .dm-discovery-host-gaps .m3-cl-summary strong{font-size:21px;}
+  .dm-discovery-host-gaps .m3-cl-summary small{font-size:9px;}
+  .dm-discovery-host-gaps .m3-cl-thumb {width:67px;}
+  .dm-discovery-host-gaps .m3-cl-thumb img,.dm-discovery-host-gaps .m3-cl-thumb > span {width:67px;height:88px;}
+  .dm-discovery-host-gaps .m3-gap-product{flex-basis:155px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-discovery-host *, .dm-discovery-host *::before, .dm-discovery-host *::after {animation:none!important;transition:none!important;}
+}
+
+/* Remove the internal French diagnostic paragraph from Find Gaps entirely. */
+.dm-discovery-host-gaps .dm-discovery-hide-internal { display: none !important; }

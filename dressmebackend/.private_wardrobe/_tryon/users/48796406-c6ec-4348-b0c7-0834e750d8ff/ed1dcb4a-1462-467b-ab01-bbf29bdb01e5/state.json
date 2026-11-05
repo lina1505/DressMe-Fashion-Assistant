@@ -1,0 +1,50 @@
+{
+  "session_id": "ed1dcb4a-1462-467b-ab01-bbf29bdb01e5",
+  "user_id": "48796406-c6ec-4348-b0c7-0834e750d8ff",
+  "created_at": "2026-10-30T08:14:11.173494+00:00",
+  "original_is_dress": false,
+  "core": {
+    "upper": "5957e026-1b19-46ad-84ad-ee031d04fd9e",
+    "lower": "2b2c2b21-1f15-409e-959a-6805428307d5",
+    "onepiece": null
+  },
+  "steps": [
+    {
+      "image_id": "4ce395fa-0891-41ce-a790-04ec619c89bf",
+      "stage": "core",
+      "core": {
+        "upper": "5957e026-1b19-46ad-84ad-ee031d04fd9e",
+        "lower": "2b2c2b21-1f15-409e-959a-6805428307d5",
+        "onepiece": null
+      },
+      "meta": {
+        "seconds": 26.68,
+        "width": 432,
+        "height": 640,
+        "refs": 3,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "core"
+      }
+    },
+    {
+      "image_id": "bc5ffe9b-4b41-4818-9597-7ef0513432d8",
+      "stage": "accessory",
+      "kind": "glasses",
+      "item_id": "2dda7329-7a98-4d84-9f01-6d7c362dc6b8",
+      "meta": {
+        "seconds": 23.46,
+        "width": 432,
+        "height": 640,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "glasses"
+      }
+    }
+  ],
+  "updated_at": "2026-10-30T08:25:43.158994+00:00"
+}

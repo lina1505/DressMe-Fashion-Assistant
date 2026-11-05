@@ -1,0 +1,72 @@
+/* DressMe landing — account dropdown and read-only profile.
+   Intentionally isolated from the 5,000+ lines of existing LandingPage.css. */
+.dressme .hero#home .dm-home-account-wrap { position:relative; flex:0 0 auto; z-index:40; }
+.dressme .hero#home .dm-home-account-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 45px;
+  padding: 10px 17px;
+  border: 1.5px solid #422d25;
+  border-radius: 6px;
+  background: #f4d65d;
+  color: #392a24;
+  box-shadow: 3px 4px 0 #422d25;
+  white-space: nowrap;
+  font: 800 clamp(12px, .9vw, 15px)/1.2 'DM Sans', sans-serif;
+  cursor:pointer;
+  transition: transform .18s ease, background .18s ease;
+}
+.dressme .hero#home .dm-home-account-trigger:hover { transform:translateY(-2px); background:#ffe77e; }
+.dressme .hero#home .dm-home-account-trigger:focus-visible,
+.dressme .hero#home .dm-home-account-menu button:focus-visible,
+.dm-home-profile-dialog button:focus-visible { outline:3px solid #e94f8a; outline-offset:2px; }
+.dm-home-account-chevron { font-size:17px; line-height:1; transition:transform .15s ease; }
+.dm-home-account-trigger[aria-expanded="true"] .dm-home-account-chevron { transform:rotate(180deg); }
+.dressme .hero#home .dm-home-account-menu {
+  position:absolute;
+  z-index:50;
+  top:calc(100% + 13px);
+  right:0;
+  width: min(270px, 88vw);
+  padding:10px;
+  border:1px solid #f3d2c0;
+  border-radius:16px;
+  background:#fff8ed;
+  box-shadow:0 16px 38px rgba(55,27,22,.24);
+  color:#49312c;
+  font-family:'DM Sans',sans-serif;
+}
+.dm-home-account-person { display:flex;align-items:center;gap:10px;padding:7px 7px 12px;border-bottom:1px solid #efd5c6;margin-bottom:5px; }
+.dm-home-account-avatar { width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#f5c9d9;color:#8a365c;border:2px solid #e4a6bd;font-weight:900;flex:none; }
+.dm-home-account-person div {display:flex;flex-direction:column;min-width:0;text-align:left;gap:2px;}
+.dm-home-account-person strong {font-size:14px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;}
+.dm-home-account-person small {font-size:11px;color:#8b6b5b;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;}
+.dressme .hero#home .dm-home-account-menu button {
+  width:100%;display:flex;align-items:center;gap:11px;text-align:left;
+  border:0;border-radius:9px;background:transparent;color:#50332f;
+  padding:11px 10px;font-size:14px;font-weight:800;cursor:pointer;
+}
+.dressme .hero#home .dm-home-account-menu button:hover {background:#f9dfdf;}
+.dm-home-account-menu button span:last-child {margin-left:auto;}
+.dm-home-account-error {padding:6px 8px;font-size:11px;color:#a53050;}
+.dm-home-profile-backdrop {position:fixed;z-index:2000;inset:0;display:grid;place-items:center;padding:18px;background:rgba(43,24,29,.66);}
+.dm-home-profile-dialog {position:relative;width:min(440px,100%);padding:33px 30px 28px;border:2px solid #fff;border-radius:23px;background:#fff8ed;color:#472c2c;box-shadow:0 24px 70px #28131777;text-align:center;font-family:'DM Sans',sans-serif;}
+.dm-home-profile-close {position:absolute;top:10px;right:15px;background:transparent;border:0;color:#6e4d47;font-size:27px;cursor:pointer;}
+.dm-home-profile-eyebrow {font-size:10px;letter-spacing:.16em;font-weight:900;color:#bc6181;}
+.dm-home-profile-dialog h2 {font:800 32px/1.25 'Playfair Display',serif;margin:8px 0 18px;color:#43282d;}
+.dm-home-profile-dialog h2 em {color:#df5b86;}
+.dm-home-profile-avatar {display:grid;place-items:center;width:72px;height:72px;margin:0 auto 18px;border-radius:50%;border:2px solid #d998af;background:#f9d4e1;font-size:29px;font-weight:850;color:#9e3f61;}
+.dm-home-profile-dialog dl {display:grid;gap:9px;text-align:left;margin:0;}
+.dm-home-profile-dialog dl>div {padding:11px 14px;border:1px solid #efddc9;background:#fffdf8;border-radius:11px;}
+.dm-home-profile-dialog dt {color:#ae6b7a;font-weight:850;font-size:10px;text-transform:uppercase;letter-spacing:.08em;}
+.dm-home-profile-dialog dd {margin:3px 0 0;font-size:15px;font-weight:750;overflow-wrap:anywhere;}
+.dm-home-profile-dialog p {font-size:12px;color:#8b7064;line-height:1.5;margin:15px 0;}
+.dm-home-profile-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.dm-home-profile-actions button {background:#f6d761;border:1.5px solid #4b3528;border-radius:9px;padding:12px 7px;color:#442b26;box-shadow:2px 3px 0 #4b3528;font-size:13px;font-weight:850;cursor:pointer;}
+.dm-home-profile-actions button:last-child {background:#f5c0d2;}
+@media(max-width:650px){
+ .dressme .hero#home .dm-home-account-trigger {min-height:34px;padding:7px 9px;font-size:11px;gap:4px;}
+ .dressme .hero#home .dm-home-account-menu {width:min(245px,90vw);}
+}

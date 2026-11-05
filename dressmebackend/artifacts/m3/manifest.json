@@ -1,0 +1,59 @@
+{
+ "module": "M3 \u2014 Fashion Compatibility & Evidence (P2)",
+ "schema_version": "m3-1.0",
+ "backbone": "hf-hub:Marqo/marqo-fashionSigLIP",
+ "backbone_version": "Marqo/marqo-fashionSigLIP@c56244cc94f92419e8369fa71efdaf403b124ce8",
+ "backbone_revision": "c56244cc94f92419e8369fa71efdaf403b124ce8",
+ "embedding_dim": 768,
+ "split": "disjoint",
+ "valid_exclude_train_items": true,
+ "duplicate_thresholds": {
+  "source": "proxy_augmentation+real_pairs_tunisia[hat]+real_pairs_inshop[bottom,dress,outerwear,top]",
+  "criterion": "precision",
+  "min_precision": 0.8,
+  "color_gate": 30.0,
+  "unreliable_categories": [
+   "dress",
+   "hat"
+  ]
+ },
+ "model_version": "Marqo/marqo-fashionSigLIP@c56244cc94f92419e8369fa71efdaf403b124ce8|siamese-5206c23c3c",
+ "calibrator_version": "platt-e0874ea1",
+ "outfit_calibrator_version": "platt-0a295c94",
+ "bands_info": {
+  "valid": {
+   "bands": [
+    0.7,
+    0.3
+   ],
+   "n": 1210,
+   "precision_high": 0.9175257731958762,
+   "coverage_high": 0.40082644628099173,
+   "compatible_rate_medium": 0.568075117370892,
+   "coverage_medium": 0.17603305785123968,
+   "npv_low": 0.923828125,
+   "coverage_low": 0.4231404958677686
+  },
+  "test": {
+   "bands": [
+    0.7,
+    0.3
+   ],
+   "n": 30290,
+   "precision_high": 0.9148085990569808,
+   "coverage_high": 0.41310663585341695,
+   "compatible_rate_medium": 0.5000924043614858,
+   "coverage_medium": 0.1786398151205018,
+   "npv_low": 0.9197800420507845,
+   "coverage_low": 0.40825354902608124
+  }
+ },
+ "lambda_std": 0.5,
+ "bands": [
+  0.7,
+  0.3
+ ],
+ "run_mode": "kaggle",
+ "created": "2026-10-27T19:04:08",
+ "p1_item_schema": "dressme_m3/item.py"
+}

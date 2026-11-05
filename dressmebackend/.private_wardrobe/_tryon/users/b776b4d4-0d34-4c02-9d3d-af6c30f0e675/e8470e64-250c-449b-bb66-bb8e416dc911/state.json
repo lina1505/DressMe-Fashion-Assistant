@@ -1,0 +1,67 @@
+{
+  "session_id": "e8470e64-250c-449b-bb66-bb8e416dc911",
+  "user_id": "b776b4d4-0d34-4c02-9d3d-af6c30f0e675",
+  "created_at": "2026-10-30T22:41:08.505850+00:00",
+  "original_is_dress": false,
+  "core": {
+    "upper": "785a60e7-0f90-433b-8b20-99c66889b981",
+    "lower": "0a7d4278-51ab-47af-8117-852c718e1456",
+    "onepiece": null
+  },
+  "steps": [
+    {
+      "image_id": "91890eff-459e-498e-9cdc-8aac1985e20b",
+      "stage": "core",
+      "core": {
+        "upper": "785a60e7-0f90-433b-8b20-99c66889b981",
+        "lower": "0a7d4278-51ab-47af-8117-852c718e1456",
+        "onepiece": null
+      },
+      "meta": {
+        "seconds": 23.57,
+        "width": 368,
+        "height": 640,
+        "refs": 3,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "core"
+      }
+    },
+    {
+      "image_id": "e45aa663-b56a-4f5e-86c4-ff91b6d1286f",
+      "stage": "accessory",
+      "kind": "shoes",
+      "item_id": "3d2ab22d-5eee-421b-90c3-5500fe0bb438",
+      "meta": {
+        "seconds": 20.32,
+        "width": 368,
+        "height": 640,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "shoes"
+      }
+    },
+    {
+      "image_id": "0c2352d0-1d99-4e7c-80f1-44b56d2ce3b6",
+      "stage": "accessory",
+      "kind": "bag",
+      "item_id": "d0a8ec68-d2a9-4b5a-b152-7a191bd4b56d",
+      "meta": {
+        "seconds": 20.7,
+        "width": 368,
+        "height": 640,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "bag"
+      }
+    }
+  ],
+  "updated_at": "2026-10-30T22:42:44.661981+00:00"
+}

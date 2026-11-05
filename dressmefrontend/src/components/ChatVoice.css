@@ -1,0 +1,14 @@
+/* Voice additions to Chat with Cher (kept separate from ChatWithCher.css). */
+.cher-composer-icon.is-recording { background: #c0392b; color: #fff; animation: cher-rec-pulse 1.3s ease-in-out infinite; }
+.cher-composer-icon.is-busy { opacity: .6; cursor: progress; }
+@keyframes cher-rec-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(192,57,43,.45); } 50% { box-shadow: 0 0 0 9px rgba(192,57,43,0); } }
+.cher-voice-bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin-bottom: 8px; border-radius: 14px; background: rgba(192,57,43,.1); font-size: 13px; }
+.cher-voice-bar i { width: 9px; height: 9px; border-radius: 50%; background: #c0392b; animation: cher-rec-pulse 1.3s ease-in-out infinite; }
+.cher-voice-meter { flex: 1; height: 5px; border-radius: 3px; background: rgba(0,0,0,.08); overflow: hidden; }
+.cher-voice-meter span { display: block; height: 100%; background: #c0392b; transition: width .1s linear; }
+.cher-voice-bar button { border: 0; background: transparent; font: inherit; text-decoration: underline; cursor: pointer; color: inherit; }
+.cher-voice-lang { border: 1px solid rgba(0,0,0,.15); border-radius: 10px; background: transparent; font: inherit; font-size: 12px; padding: 4px 6px; color: inherit; cursor: pointer; }
+.cher-replay { border: 0; background: transparent; cursor: pointer; padding: 2px 4px; margin-left: 6px; opacity: .55; vertical-align: middle; color: inherit; }
+.cher-replay:hover, .cher-replay.is-playing { opacity: 1; }
+.cher-bubble p[dir="auto"], .cher-composer-row input[dir="auto"] { unicode-bidi: plaintext; }
+@keyframes cher-spin{to{transform:rotate(360deg)}} .cher-voice-bar .spin{animation:cher-spin 1s linear infinite}

@@ -1,0 +1,50 @@
+{
+  "session_id": "32b475c9-ed2e-47bb-8d01-404f2c6ad469",
+  "user_id": "11111111-1111-4111-8111-111111111111",
+  "created_at": "2026-10-29T13:51:24.668655+00:00",
+  "original_is_dress": false,
+  "core": {
+    "upper": null,
+    "lower": "00546f18-2b4e-41b8-bd3a-3a80975228b6",
+    "onepiece": null
+  },
+  "steps": [
+    {
+      "image_id": "db9e5db7-60ab-4cf3-adcf-1c6ddb2c7697",
+      "stage": "core",
+      "core": {
+        "upper": null,
+        "lower": "00546f18-2b4e-41b8-bd3a-3a80975228b6",
+        "onepiece": null
+      },
+      "meta": {
+        "seconds": 21.6,
+        "width": 352,
+        "height": 592,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "core"
+      }
+    },
+    {
+      "image_id": "e6705bc3-95a7-4906-936f-054b0096dcc7",
+      "stage": "accessory",
+      "kind": "bag",
+      "item_id": "1177dd0a-2a73-4e8a-8aaf-a2ec9b7a7f0e",
+      "meta": {
+        "seconds": 20.98,
+        "width": 352,
+        "height": 592,
+        "refs": 2,
+        "steps": 4,
+        "seed": 42,
+        "is_uniform": false,
+        "stage": "accessory",
+        "kind": "bag"
+      }
+    }
+  ],
+  "updated_at": "2026-10-29T13:52:58.429977+00:00"
+}

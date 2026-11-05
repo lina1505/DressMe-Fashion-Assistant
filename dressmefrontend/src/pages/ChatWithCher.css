@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap');
+
+:root { --cher-chocolate:#3b261f; --cher-pink:#ec408d; --cher-yellow:#ffdf65; --cher-border:#ead7c7; --cher-cream:#fff9f1; }
+* { box-sizing:border-box; }
+.cher-page { min-height:100vh; height:100dvh; padding:24px clamp(22px,5.4vw,105px) 30px; color:var(--cher-chocolate); font-family:'DM Sans',sans-serif; background-color:#e7b98e; background-position:center center; background-size:cover; background-repeat:no-repeat; display:flex; flex-direction:column; gap:21px; overflow:hidden; }
+.cher-page button,.cher-page input { font:inherit; }
+.cher-page button { cursor:pointer; }
+.cher-page button:focus-visible,.cher-page a:focus-visible,.cher-page input:focus-visible { outline:3px solid #ed4391; outline-offset:3px; }
+.cher-navbar { height:69px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:0 12px 0 28px; border:1px solid #ffffff85; border-radius:22px; background:#f7e3ccad; backdrop-filter:blur(13px); box-shadow:0 8px 22px #8b4b2921; }
+.cher-brand { font:800 37px/.9 'Playfair Display',Georgia,serif; color:#281b18; text-decoration:none; letter-spacing:-2px; white-space:nowrap; }
+.cher-brand span,.cher-brand sup { color:var(--cher-pink); }
+.cher-brand sup { font:17px Georgia; position:relative; top:-10px; margin-left:2px; }
+.cher-nav-links { display:flex; align-items:center; gap:clamp(15px,3vw,49px); }
+.cher-nav-links>a { color:var(--cher-chocolate); display:inline-flex; align-items:center; gap:9px; font-size:15px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.cher-nav-links>a:hover { color:var(--cher-pink); }
+.cher-profile-wrap { position:relative; }
+.cher-profile { display:flex; align-items:center; gap:10px; padding:5px 13px 5px 6px; border-radius:28px; border:1px solid #fff; color:#231c19; background:#fff8f0d9; box-shadow:0 2px 6px #5e2e1d1c; white-space:nowrap; }
+.cher-profile-avatar,.cher-user-avatar { display:grid; place-items:center; background:#f7b4d0!important; color:#33202c!important; font:700 18px 'Playfair Display',Georgia,serif; border:2px solid white; border-radius:50%; width:34px; height:34px; }
+.cher-profile-menu { position:absolute; z-index:8; top:calc(100% + 9px); right:0; min-width:160px; display:flex; flex-direction:column; padding:8px; border-radius:13px; background:#fffaf4; box-shadow:0 10px 35px #4a271c3d; }
+.cher-profile-menu a { padding:9px 11px; color:#3b261f; text-decoration:none; border-radius:7px; }
+.cher-profile-menu a:hover { background:#fae9e3; }
+.cher-workspace { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,7fr) minmax(300px,3fr); gap:15px; }
+.cher-chat,.cher-video-shell { min-width:0; min-height:0; border-radius:22px; border:1px solid #ffffffbf; box-shadow:0 13px 35px #7643242b; }
+.cher-chat { display:flex; flex-direction:column; background:#fff8f0f5; overflow:hidden; }
+.cher-chat-header { flex:0 0 91px; display:flex; align-items:center; justify-content:space-between; padding:14px 22px; border-bottom:1px solid #eddcca; background:linear-gradient(110deg,#fff8ed,#f6e3d0); }
+.cher-header-identity { display:flex; align-items:center; gap:15px; min-width:0; }
+.cher-mini-avatar { width:58px; height:58px; border-radius:50%; overflow:hidden; background:#efc59c; flex-shrink:0; position:relative; display:grid; place-items:center; font:700 27px 'Playfair Display',serif; }
+.cher-mini-avatar img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+.cher-mini-avatar span { color:#683b2a; }
+.cher-chat-header h1 { margin:0 0 3px; font:italic 700 clamp(23px,2vw,32px)/1.1 'Playfair Display',Georgia,serif; letter-spacing:-1.1px; white-space:nowrap; }
+.cher-chat-header h1 em { color:var(--cher-pink); }
+.cher-chat-header h1 span { color:var(--cher-pink); font:20px Georgia; vertical-align:top; margin-left:5px; }
+.cher-chat-header p { margin:0; font-size:10px; letter-spacing:1.1px; font-weight:800; }
+.cher-header-action { display:grid; place-items:center; width:38px; height:38px; border:1px solid #e6d2c1; border-radius:12px; background:#fff9f1; color:#513b32; }
+.cher-messages { flex:1; min-height:0; overflow-y:auto; padding:23px clamp(17px,2vw,32px) 20px; scrollbar-color:#dcbba6 transparent; scrollbar-width:thin; display:flex; flex-direction:column; gap:15px; }
+.cher-message-row { display:flex; gap:11px; align-items:flex-start; max-width:100%; }
+.cher-message-user { justify-content:flex-end; }
+.cher-message-content { display:flex; flex-direction:column; align-items:flex-start; gap:12px; min-width:0; max-width:calc(100% - 49px); }
+.cher-message-user .cher-message-content { align-items:flex-end; }
+.cher-message-avatar { flex:0 0 34px; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:#d8ad7b; color:#fff8f1; font:700 18px 'Playfair Display',serif; border:2px solid #fff5e9; }
+.cher-bubble { max-width:620px; background:#fff; border:1px solid #f5ede4; border-radius:15px; padding:12px 15px 8px; box-shadow:0 2px 9px #704c2b0b; }
+.cher-message-user .cher-bubble { background:#f8c8d9; border-color:#f8c8d9; }
+.cher-bubble p { margin:0; color:#312720; font-size:14px; line-height:1.55; }
+.cher-bubble time { display:block; text-align:right; font-size:10px; color:#9d8b80; margin-top:3px; }
+.cher-outfit-card { background:#fffdfa; border:1px solid #f3e9de; border-radius:17px; padding:17px; width:100%; max-width:900px; box-shadow:0 4px 18px #6d4a310d; }
+.cher-outfit-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:15px; }
+.cher-outfit-heading h3 { margin:0; font:700 clamp(21px,1.65vw,27px) 'Playfair Display',serif; letter-spacing:-.5px; white-space:nowrap; }
+.cher-star { color:var(--cher-pink); margin-right:9px; }
+.cher-closet-tag { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:24px; background:#ffede4; color:#bb3d60; font-size:11px; font-weight:700; white-space:nowrap; }
+.cher-outfit-body { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(185px,.85fr); gap:16px; }
+.cher-outfit-items { min-width:0; display:flex; align-items:center; gap:4px; }
+.cher-outfit-item { flex:1; min-width:0; height:119px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:9px; border-radius:9px; background:#f7ede3; text-align:center; }
+.cher-outfit-item span { font-size:clamp(25px,2.8vw,42px); line-height:1.2; }
+.cher-outfit-item small { font-size:9px; color:#765e52; font-weight:700; }
+.cher-tone-gold { background:#f4e4bd; }.cher-tone-cream { background:#faf1e7; }.cher-tone-blue { background:#e7edf0; }.cher-tone-neutral { background:#f0e8e1; }.cher-tone-pink { background:#f7e7e4; }
+.cher-outfit-plus { font-size:12px; color:#ad9383; }
+.cher-outfit-details { border-left:1px solid #e8d9ca; padding-left:15px; display:flex; flex-direction:column; justify-content:space-between; gap:9px; }
+.cher-outfit-details p { margin:0; font-size:12px; line-height:1.55; color:#493a31; }
+.cher-yellow-btn { width:100%; min-height:37px; display:flex; align-items:center; justify-content:center; gap:12px; border-radius:8px; background:var(--cher-yellow); border:1px solid #dfb842; font-weight:800!important; font-size:13px!important; color:#35271c; box-shadow:0 3px 0 #cba84b; }
+.cher-yellow-btn:hover,.cher-send:hover { filter:brightness(1.03); transform:translateY(-1px); }
+.cher-outfit-footnote { display:block; margin-top:10px; color:#9b8276; font-size:9px; text-align:right; }
+.cher-suggestions { display:flex; gap:9px; flex-wrap:wrap; }
+.cher-suggestions button { display:flex; align-items:center; gap:8px; padding:10px 12px; border:1px solid #f0d8d1; background:#fff9f4; color:#dc367b; border-radius:11px; font-size:11px; font-weight:700; }
+.cher-suggestions button:hover { background:#ffecf2; }
+.cher-suggestions button:disabled { opacity:.55; cursor:not-allowed; }
+.cher-typing { display:flex; align-items:center; gap:10px; }
+.cher-typing>div { padding:14px 18px; background:white; border-radius:14px; display:flex; gap:5px; }
+.cher-typing i { width:6px; height:6px; background:#e979a8; border-radius:50%; animation:cherDot 1s infinite alternate; }
+.cher-typing i:nth-child(2) { animation-delay:.2s; }.cher-typing i:nth-child(3) { animation-delay:.4s; }
+@keyframes cherDot { to { opacity:.25; transform:translateY(-3px); } }
+.cher-composer { flex-shrink:0; margin:0 13px 12px; background:#fffaf5; border:1px solid #ead9cc; border-radius:18px; padding:8px; box-shadow:0 -3px 18px #a26c4a0b; }
+.cher-composer-row { display:flex; align-items:center; gap:9px; }
+.cher-composer-icon { display:grid; place-items:center; width:34px; height:39px; border:0; background:transparent; color:#423229; flex-shrink:0; }
+.cher-composer-icon:hover { color:var(--cher-pink); }
+.cher-composer input:not([type=file]) { flex:1; width:0; min-width:0; height:42px; padding:0 13px; background:#fff; border:1px solid #eadfd4; border-radius:23px; outline:none; color:#3b261f; font-size:13px; }
+.cher-composer input::placeholder { color:#aa998f; }
+.cher-send { display:grid; place-items:center; flex-shrink:0; width:47px; height:47px; border:0; border-radius:50%; background:var(--cher-yellow); color:#241b15; transition:transform .2s; }
+.cher-send:disabled { opacity:.55; cursor:not-allowed; }
+.cher-attachment-chip { display:flex; align-items:center; justify-content:space-between; padding:5px 12px; font-size:11px; color:#9b3d65; }
+.cher-attachment-chip button { border:0; background:transparent; }
+.cher-video-shell { background:#fff8ec; padding:8px; display:flex; flex-direction:column; overflow:hidden; }
+.cher-video-header { display:flex; align-items:center; justify-content:space-between; gap:8px; height:40px; padding:0 10px 7px; flex-shrink:0; }
+.cher-call-status { display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cher-call-status i { width:9px; height:9px; border-radius:50%; flex-shrink:0; background:#c8a17c; }
+.cher-call-status i.is-online { background:#53be4a; box-shadow:0 0 0 3px #53be4a20; }
+.cher-video-header button { border:0; background:transparent; color:#453128; padding:4px; display:grid; place-items:center; }
+.cher-video-frame { flex:1; min-height:0; position:relative; overflow:hidden; border-radius:13px; background:#9b6548; }
+.cher-video-frame video { width:100%; height:100%; object-fit:cover; object-position:center center; display:block; }
+.cher-video-poster { position:absolute; inset:0; background-color:#b37e5c; background-position:center; background-size:cover; }
+.cher-call-controls { position:absolute; z-index:2; bottom:25px; left:0; right:0; display:flex; justify-content:center; gap:11px; }
+.cher-call-controls button { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; border:0; color:white; background:#2a201ddc; box-shadow:0 4px 12px #0004; }
+.cher-call-controls button.cher-control-off { background:#55473fdd; color:#ffcecd; }
+.cher-call-controls button.cher-end-call { background:#ef3349; }
+.cher-call-overlay { position:absolute; inset:0; z-index:3; background:#4d2d27ad; color:white; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; text-align:center; padding:15px; backdrop-filter:blur(8px); }
+.cher-call-overlay h2 { margin:0; font:italic 700 29px 'Playfair Display',serif; }
+.cher-call-overlay p { margin:0; font-size:12px; }
+.cher-call-overlay button { display:flex; align-items:center; gap:9px; background:var(--cher-yellow); color:#36221b; border:0; padding:11px 15px; border-radius:9px; font-weight:800; }
+.cher-call-pulse { display:grid; place-items:center; width:78px; height:78px; border-radius:50%; background:#ffe4a44a; font-size:42px; color:#ffdf65; animation:cherPulse 1.5s ease-in-out infinite; }
+.cher-call-dots { display:flex; gap:5px; }.cher-call-dots i { background:#fff; width:6px; height:6px; border-radius:50%; animation:cherDot 1s infinite alternate; }.cher-call-dots i:nth-child(2) { animation-delay:.2s; }.cher-call-dots i:nth-child(3) { animation-delay:.4s; }
+@keyframes cherPulse { 50% { transform:scale(1.13); box-shadow:0 0 0 16px #ffe4a420; } }
+.cher-page-wide .cher-workspace { grid-template-columns:minmax(0,1fr) 140px; }
+.cher-video-minimized .cher-video-frame { aspect-ratio:3/4; flex:none; }
+.cher-video-minimized .cher-video-shell { align-self:start; }
+.cher-video-minimized .cher-call-status { font-size:0; }.cher-video-minimized .cher-call-status i { width:9px; height:9px; }
+.cher-video-minimized .cher-call-controls { bottom:8px; gap:5px; }.cher-video-minimized .cher-call-controls button { width:32px; height:32px; }.cher-video-minimized .cher-call-controls svg { width:14px; }
+.cher-toast { position:fixed; z-index:15; left:50%; bottom:25px; transform:translateX(-50%); background:#3e2a23; color:#fff; padding:12px 15px; border-radius:11px; display:flex; gap:15px; align-items:center; box-shadow:0 9px 30px #0004; max-width:min(500px,90vw); font-size:12px; }
+.cher-toast button { color:white; background:transparent; border:0; }
+@media(max-width:1100px) { .cher-page { padding:18px 24px; }.cher-workspace { grid-template-columns:minmax(0,1.65fr) minmax(255px,1fr); }.cher-outfit-body { grid-template-columns:1fr; }.cher-outfit-details { border-left:0; border-top:1px solid #e8d9ca; padding:10px 0 0; }.cher-outfit-item { height:95px; } }
+@media(max-width:740px) { .cher-page { height:100dvh; padding:10px; gap:10px; }.cher-navbar { height:57px; padding:0 10px 0 15px; border-radius:16px; }.cher-brand { font-size:26px; }.cher-nav-links { gap:10px; }.cher-nav-links>a { font-size:0; gap:0; }.cher-nav-links>a svg { width:19px; height:19px; }.cher-profile { padding:4px; gap:4px; }.cher-profile span:not(.cher-profile-avatar) { display:none; }.cher-profile-avatar { width:28px; height:28px; font-size:14px; }.cher-workspace,.cher-page-wide .cher-workspace { display:flex; flex-direction:column-reverse; gap:9px; }.cher-chat { flex:1; min-height:0; border-radius:16px; }.cher-chat-header { flex-basis:66px; padding:8px 13px; }.cher-mini-avatar { width:42px; height:42px; }.cher-chat-header h1 { font-size:23px; }.cher-chat-header p { font-size:8px; }.cher-video-shell { height:160px; flex:none; border-radius:15px; }.cher-video-frame video { object-position:center 42%; }.cher-video-minimized.cher-video-shell { height:95px; width:130px; align-self:flex-end; }.cher-video-minimized .cher-video-frame { aspect-ratio:auto; flex:1; }.cher-video-header { height:26px; padding-bottom:2px; }.cher-call-controls { bottom:9px; }.cher-call-controls button { width:36px; height:36px; }.cher-messages { padding:13px 10px; gap:12px; }.cher-bubble p { font-size:12px; }.cher-message-content { max-width:calc(100% - 43px); }.cher-message-avatar { width:30px; height:30px; flex-basis:30px; }.cher-outfit-card { padding:11px; }.cher-outfit-heading h3 { font-size:20px; }.cher-closet-tag { font-size:9px; padding:6px; }.cher-outfit-item { height:75px; }.cher-outfit-item span { font-size:23px; }.cher-outfit-item small { font-size:7px; }.cher-outfit-plus { font-size:8px; }.cher-composer { margin:0 7px 7px; padding:5px; }.cher-composer-row { gap:3px; }.cher-send { width:40px; height:40px; } }
+@media(prefers-reduced-motion:reduce) { .cher-page *, .cher-page *::before,.cher-page *::after { animation:none!important; transition:none!important; } }
+
+/* Use the actual listening video as the avatar preview. */
+.cher-mini-avatar video { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+.cher-mini-avatar span { display:none; }
+
+/* DressMe background is supplied by the Vite asset import in JSX. */
+.cher-page { background-position:center center; background-size:cover; background-repeat:no-repeat; }
+.cher-mini-avatar video { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+
+/* Seamless 450ms cinematic crossfade between Cher's two video states. */
+.cher-video-frame .cher-video-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  transition: opacity 450ms ease-in-out;
+  will-change: opacity;
+}
+.cher-video-frame .cher-listening-layer { z-index: 1; }
+.cher-video-frame .cher-speaking-layer { z-index: 2; }
+.cher-video-frame .cher-transition-glow {
+  pointer-events: none; position: absolute; inset: 0; z-index: 2;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255,225,175,.13), transparent 75%);
+  opacity: 0; transition: opacity 225ms ease-in-out;
+}
+.cher-video-frame .cher-transition-glow.is-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .cher-video-frame .cher-video-layer, .cher-video-frame .cher-transition-glow { transition: none; }
+}
+
+/* DressMe cinematic opening credits — 6 seconds, video-panel only. */
+.cher-brand-interlude {
+  position:absolute; inset:0; z-index:5; pointer-events:none;
+  display:grid; place-items:center; overflow:hidden; isolation:isolate;
+  background:linear-gradient(145deg,#d7a982 0%,#f8e7d0 42%,#eac8a6 75%,#d9a77f 100%);
+  animation:cherCreditsCurtain 6s ease-in-out both;
+}
+.cher-brand-interlude::before {
+  content:""; position:absolute; inset:-45%; z-index:-1;
+  background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.55) 47%,transparent 63%);
+  animation:cherCreditsLight 6s ease-in-out both;
+}
+.cher-brand-interlude::after {
+  content:"✧       ✦       ✧"; position:absolute; inset:auto 0 14%;
+  text-align:center; color:#c45d88; font-size:15px; letter-spacing:24px;
+  opacity:0; animation:cherCreditsStars 6s ease both;
+}
+.cher-brand-interlude-inner {
+  position:relative; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; width:100%; height:100%; padding:24px 8px;
+  color:#4c3029; text-align:center;
+}
+.cher-interlude-topline {
+  position:absolute; top:13%; font-size:clamp(7px,.65vw,10px); font-weight:800;
+  letter-spacing:2.3px; opacity:0; animation:cherCreditsTop 6s ease both;
+}
+.cher-interlude-spark {
+  font-size:clamp(24px,2.8vw,38px); color:#e5448a; margin-bottom:10px;
+  opacity:0; animation:cherCreditsSpark 6s ease both;
+}
+.cher-brand-interlude-inner strong {
+  font:italic 700 clamp(39px,4.1vw,66px)/1.1 'Playfair Display',Georgia,serif;
+  letter-spacing:-2.5px; text-shadow:0 4px 23px #fff9;
+  opacity:0; animation:cherCreditsLogo 6s ease both;
+}
+.cher-brand-interlude-inner strong span {color:#e5448a;}
+.cher-interlude-rule {width:0; height:1px; margin:15px 0 12px; background:#9d705a; animation:cherCreditsRule 6s ease both;}
+.cher-brand-interlude-inner small {
+  font-size:clamp(8px,.72vw,11px); font-weight:800; letter-spacing:2px;
+  opacity:0; animation:cherCreditsSubtitle 6s ease both;
+}
+.cher-brand-interlude-inner em {
+  margin-top:10px; font:italic 400 clamp(12px,1.05vw,16px) 'Playfair Display',Georgia,serif;
+  opacity:0; animation:cherCreditsTagline 6s ease both;
+}
+.cher-interlude-footer {
+  position:absolute; bottom:11%; font-size:clamp(7px,.58vw,9px);
+  letter-spacing:1.4px; font-weight:800; opacity:0;
+  animation:cherCreditsFooter 6s ease both;
+}
+.cher-interlude-footer span {color:#e5448a;}
+@keyframes cherCreditsCurtain {0%{opacity:0} 13%{opacity:1} 82%{opacity:1} 100%{opacity:0}}
+@keyframes cherCreditsLight {0%{transform:translateX(-75%)} 65%{transform:translateX(35%)} 100%{transform:translateX(75%)}}
+@keyframes cherCreditsTop {0%,13%{opacity:0;transform:translateY(-9px)} 25%,78%{opacity:.75;transform:translateY(0)} 92%,100%{opacity:0}}
+@keyframes cherCreditsSpark {0%,19%{opacity:0;transform:scale(.4) rotate(-40deg)} 35%,75%{opacity:1;transform:scale(1) rotate(0)} 90%,100%{opacity:0;transform:scale(1.3) rotate(25deg)}}
+@keyframes cherCreditsLogo {0%,22%{opacity:0;transform:translateY(20px) scale(.88);filter:blur(8px)} 40%,78%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)} 94%,100%{opacity:0;transform:translateY(-10px) scale(1.06);filter:blur(3px)}}
+@keyframes cherCreditsRule {0%,35%{width:0;opacity:0} 50%,78%{width:52%;opacity:.75} 95%,100%{width:52%;opacity:0}}
+@keyframes cherCreditsSubtitle {0%,42%{opacity:0;transform:translateY(8px)} 55%,80%{opacity:1;transform:translateY(0)} 95%,100%{opacity:0}}
+@keyframes cherCreditsTagline {0%,52%{opacity:0;transform:translateY(6px)} 65%,82%{opacity:.9;transform:translateY(0)} 96%,100%{opacity:0}}
+@keyframes cherCreditsFooter {0%,60%{opacity:0} 70%,82%{opacity:.8} 95%,100%{opacity:0}}
+@keyframes cherCreditsStars {0%,28%{opacity:0} 46%,77%{opacity:.65} 95%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cher-brand-interlude,.cher-brand-interlude *,.cher-brand-interlude::before,.cher-brand-interlude::after{animation:none!important;opacity:1}}
+
+/* Three independently preloaded video layers: intro, listening, talking. */
+.cher-video-frame .cher-intro-layer { z-index:3; }
+.cher-video-frame .cher-speaking-layer { z-index:2; }
+.cher-video-frame .cher-listening-layer { z-index:1; }
+.cher-video-frame .cher-transition-glow { z-index:4; }
+.cher-video-frame .cher-video-layer { transition: opacity 350ms ease-in-out; }
