@@ -65,21 +65,6 @@ The technical report tags every claim:
 | P6 Should I Buy | Scoring, hard rules, tests; weights are placeholders | [O] / [I] |
 | Cher agent | Control flow documented; 26 real requests analysed | [O] |
 | VTO / Mirror | Prototype on Kaggle T4; fidelity problems; no numeric metric | [I] / [O] qualitative |
-| User benefit | No controlled study | [P] |
-
-### The only consolidated operational evaluation (Cher, 3–5 Nov 2026)
-
-| Metric | Value |
-|---|---|
-| Requests | 26 (3 sessions, 1 hashed user, English only) |
-| Usable replies | 17 / 26 (65.4%, Wilson 95% CI 46–81%) |
-| Provider-related failures | 9 / 26 (34.6%) — quota, overload, connection, fallback exhaustion |
-| Final answers rejected by verifier | 5 / 17 (29.4%) |
-| Latency p50 / p90 / mean | 41.0 s / 244.0 s / 80.2 s |
-| Share of time spent in LLM (incl. waits) | about 89% |
-| Tokens | 315,686 over 171 LLM calls (about 12,142 per request) |
-
-These are development probes (including deliberately impossible budgets and broken links). They cannot estimate population-wide success.
 
 ---
 
