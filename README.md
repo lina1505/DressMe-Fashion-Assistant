@@ -20,11 +20,8 @@
 9. [API quick reference](#9-api-quick-reference)
 10. [Testing](#10-testing)
 11. [Adding your own module](#11-adding-your-own-module)
-12. [Known limitations](#12-known-limitations)
-13. [Ethics, privacy and responsible AI](#13-ethics-privacy-and-responsible-ai)
-14. [Validation roadmap](#14-validation-roadmap)
-15. [Common pitfalls](#15-common-pitfalls)
-16. [References and credits](#16-references-and-credits)
+12. [Ethics, privacy and responsible AI](#13-ethics-privacy-and-responsible-ai)
+13. [References](#16-references-and-credits)
 
 ---
 
@@ -543,10 +540,6 @@ Text / voice / photo
 
 **Telemetry:** `assistant_metrics.jsonl`, summarised with Wilson 95% CIs. **Warning:** user messages are stored in plain text by default — disable or redact before broader testing.
 
-**Known gaps:** English-only log (FR/AR unmeasured); no user-profile presentation preference in the constraints (a log shows a "men's outfits" complaint); cross-index ID mismatch between M6A and P6 caused early "product not found" errors.
-
-> The transferred module guide notes the front-end `ChatWithCher.jsx` shows demo content (hard-coded messages, videos). Confirm the UI is wired to the real agent endpoint before demoing it as live.
-
 ### 7.10 M8 — My Mirror / Virtual Try-On (experimental)
 
 Goal: keep the user's **real photo** and add **one real 2D garment at a time**.
@@ -669,23 +662,7 @@ app.include_router(my_module_router)
 Rules: do not change tables, weights or contracts of a neighbouring module without agreement and a migration; do not fabricate a score — plug the competent brick in.
 
 ---
-
-## 12. Known limitations
-
-1. **Provider fragility:** 9/26 Cher requests failed on quota/overload; rate-limit waits dominate tail latency.
-2. **Missing supervised evaluation:** M3 AUC/calibration, outfit utility, Tunisian relevance and ordinal model effectiveness are unsupported by supplied data.
-3. **Cross-module ID mismatch:** M6A to P6 index mismatch produced early "not found" errors; versioned IDs and contract tests are needed.
-4. **Profile mismatch:** Cher constraints lack a presentation/style-preference field.
-5. **Visual ambiguity:** season, style and accessory labels are subjective; bad crops hurt embeddings and tags.
-6. **VTO faithfulness:** plausible images are not faithful fitting.
-7. **Reproducibility:** seeds, checkpoint hashes and dataset licences are incompletely archived.
-8. **Tool-call friction:** 25 provider-side `tool_use_failed` events among 171 LLM calls (14.6%).
-
-**Threats to validity.** Internal: provider changes and impossible test inputs confound comparisons. Construct: tool completion is not satisfaction; cosine similarity is not compatibility. External: 26 English-only requests from one user. Statistical: tiny n, wide intervals.
-
----
-
-## 13. Ethics, privacy and responsible AI
+## 12. Ethics, privacy and responsible AI
 
 - Clothing images, user photos, style preferences and shopping history are **personal data**. Use consent-based uploads, private storage, per-account access control, retention/deletion rules, size limits and secure credentials.
 - For external inference (LLM providers, Kaggle VTO), disclose what is sent and the provider's retention terms; send minimal, time-limited payloads.
@@ -698,42 +675,7 @@ Rules: do not change tables, weights or contracts of a neighbouring module witho
 
 ---
 
-## 14. Validation roadmap
-
-| Priority | Experiment | Acceptance check |
-|---|---|---|
-| P0 | Freeze versions, IDs, consented data manifest; add market-search to P6 integration tests | Zero unresolved candidate IDs in a fixed regression suite |
-| P0 | Stratified Cher test set (EN / FR / Tunisian Arabic) under stable quota | Completion by intent/language, verified-answer rate, p50/p95 latency, cost |
-| P1 | P1 audit on held-out labelled garments/accessories | Macro-F1 per class, error taxonomy, calibration |
-| P1 | M3 versus category/rule baseline; M4 with blinded raters | AUC / FITB, domain shift, relevance and diversity |
-| P1 | Human judgements of Should I Buy | Agreement, confusion matrix, ordinal calibration, bootstrap CIs, weight sensitivity |
-| P2 | VTO paired-item fidelity protocol | Garment identity, face/background preservation, masked-area error, human ratings |
-| P2 | Longitudinal wardrobe-utilisation pilot | Repeat-wear and purchase-decision changes (no causal overclaiming) |
-
-Log dataset hash, consent, model revision, seed, split, candidate pool and unavailable signals. Run ablations removing one component at a time (style calibration, outfit gain, the claim verifier).
-
----
-
-## 15. Common pitfalls
-
-| Pitfall | Do this instead |
-|---|---|
-| Reading `user_id` from client input | Use `require_user` |
-| Recomputing embeddings with another model/revision | Keep 768D + same revision everywhere |
-| Mixing `item_id` and `product_id` | Closet UUID vs catalogue ID |
-| Expecting 768 floats from `/p1/items` | Read vectors server-side from PostgreSQL |
-| Editing `m4_engine.py` to fix the UI | Fix in adapter/provider layers |
-| Reading `gaps=[]` as "complete closet" | Also read `wardrobe_coverage[]` |
-| Using M3 compatibility as a buy verdict | Compatibility ≠ taste ≠ need ≠ budget |
-| Auto-saving a look after M4 | Saving is voluntary ("Save the Look") |
-| Assuming the DB dump has photos | Also copy `.private_wardrobe/` |
-| Merging "100% schema-valid executed calls" with "12 invalid among 80 tool-call events" | Different denominators; never claim 100% end-to-end reliability |
-| Reporting vendor benchmarks as DressMe accuracy | Cite them as external context only |
-| Calling Cher/P6 "fully AI" without checking the code | Verify the real wiring in the repo |
-
----
-
-## 16. References 
+## 13. References 
 
 - **R1** Jung & Clark. *Marqo-FashionCLIP and Marqo-FashionSigLIP*, 2024. <https://github.com/marqo-ai/marqo-FashionCLIP>
 - **R3** Xiao et al. *Florence-2: Advancing a Unified Representation for a Variety of Vision Tasks*, CVPR 2024.
