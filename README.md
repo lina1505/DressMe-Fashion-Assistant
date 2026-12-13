@@ -122,7 +122,7 @@ Built by a team of 6 students at ESPRIT, each owning one module:
 - **Malak Zaalouni** — AI-Powered Clothing Perception and Virtual Try-On
 - **Eya Lajimi** — User Modeling & Personalization + Budget
 - **Asma Gueza** — Tunisian Market + Wardrobe Gap Detection
-- **Rania Belhassine** — Personalized Outfit Recommandation & Product Retrieval
+- **Rania Belhassine** — Personalized Outfit Recommendation & Product Retrieval
 - **Eya Latiri** — Should I Buy & Agent
 
 Datasets and models are used under their respective licences (Polyvore, Marqo-FashionSigLIP, Florence-2, FLUX.2). Polyvore images are not redistributed in this repository.

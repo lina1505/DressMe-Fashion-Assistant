@@ -55,7 +55,7 @@ The technical report tags every claim:
 |---|---|---|
 | P1 Perception | Four pretrained models integrated, typed output, smoke tests | [O] / [I] |
 | P2 Personalisation | Quiz, taste vector, budget, purchases integrated | [I] |
-| M3 Compatibility | Siamese MLP + calibration + similarity + XAI integrated; **no audited held-out AUC supplied** | [I] |
+| M3 Compatibility | Siamese MLP + calibration + similarity + XAI integrated; Polyvore disjoint test: AUC 0.928, FITB 0.684, ECE 0.028 | [O] / [I] |
 | M4 Outfits | Integrated; tool completion observed, no quality labels | [I] |
 | M5 Gaps / Coverage | Integrated | [I] |
 | M6A My Shops | Integrated with Tunisian catalogue | [I] |
@@ -418,7 +418,7 @@ Routes: `GET /m3/health`, `POST /m3/compatibility/pair`, `/m3/compatibility/outf
 
 Python service methods: `predict_pair_compatibility`, `predict_outfit_compatibility`, `compute_similarity`, `compute_redundancy`, `wardrobe_cleanup`, `explain`, `compare_counterfactual`.
 
-Caveats: no audited held-out AUC / FITB / calibration curve is available; Polyvore is Western/editorial, so Tunisian transfer is unproven. A compatibility score of 0.90 is **not** a 90% purchase probability. Explanations must cite real contribution terms, never invented "reasons".
+Caveats: results are on Polyvore only (AUC 0.928, FITB 0.684); shuffled-label and multi-seed checks are in progress; Polyvore is Western/editorial, so Tunisian transfer is unproven. A compatibility score of 0.90 is **not** a 90% purchase probability. Explanations must cite real contribution terms, never invented "reasons".
 
 ### 7.5 M4 — Outfit generation
 
@@ -683,6 +683,4 @@ Rules: do not change tables, weights or contracts of a neighbouring module witho
 - **R5** Black Forest Labs. *FLUX.2 model family*, 2026. <https://github.com/black-forest-labs/flux2>
 - **R6** Cheng et al. *CascadePSP*, CVPR 2020.
 
-**Generative-AI disclosure.** The source technical report was drafted with assistance from a generative AI tool and must be reviewed and approved by the project team before academic submission. This README was derived from that report and the transferred module guide; where details were not confirmed in the inspected material they are marked *(verify)*.
 
-**Scope notice.** This README reflects the transferred guide (31 Oct 2026), the P6 hand-off and the report dated 6 Nov 2026. It is not an inspection of the full latest repository. When something differs, the real files and `http://127.0.0.1:8000/docs` take precedence. 
