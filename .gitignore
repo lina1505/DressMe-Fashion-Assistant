@@ -33,3 +33,7 @@ npm-debug.log*
 Thumbs.db
 # Large model weights — keep locally, don't push to GitHub
 dressmebackend/artifacts/models/moda-ner-v-crop/model.safetensors
+# Backup files
+*.backup
+*.backup_*
+*.bak
