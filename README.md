@@ -126,3 +126,5 @@ Built by a team of 6 students at ESPRIT, each owning one module:
 - **Eya Latiri** — Should I Buy & Agent
 
 Datasets and models are used under their respective licences (Polyvore, Marqo-FashionSigLIP, Florence-2, FLUX.2). Polyvore images are not redistributed in this repository.
+
+🎥 **Demo:** [watch on LinkedIn](https://lnkd.in/p/eDDpnnJb)
