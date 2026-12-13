@@ -1,5 +1,8 @@
 # DressMe — AI Fashion Assistant for the Wardrobe You Already Own
 
+
+🎥 **Demo:** [watch on LinkedIn](https://lnkd.in/p/eDDpnnJb)
+
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=black)
@@ -126,5 +129,3 @@ Built by a team of 6 students at ESPRIT, each owning one module:
 - **Eya Latiri** — Should I Buy & Agent
 
 Datasets and models are used under their respective licences (Polyvore, Marqo-FashionSigLIP, Florence-2, FLUX.2). Polyvore images are not redistributed in this repository.
-
-🎥 **Demo:** [watch on LinkedIn](https://lnkd.in/p/eDDpnnJb)
